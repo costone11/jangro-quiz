@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>장로고시 2년급 퀴즈</title>
+<meta name="claude:search" content="장로과정고시 2년급 예상문제를 혼자 풀어 보는 퀴즈 앱. 웨슬리의 생애, 기독교원리, 지혜서, 바울서신 네 과목의 객관식·단답형·빈칸 문제를 풀고, 긴 답은 성경 암송처럼 빈칸 위치를 바꿔 가며 세 번 채운다. 포도주색 띠 아래 문제 카드가 놓인 모습이며, 틀린 문제만 다시 풀기와 정답 훑어보기를 지원한다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170c11);--ink:light-dark(#1f1418,#f4eaee);--mut:light-dark(#6e5c63,#b8a4ac);--wine:#7a1530;--wine2:light-dark(#7a1530,#d24a6b);--flame:light-dark(#d8381f,#ff7a5c);--card:light-dark(#fbf6f7,#22131a);--line:light-dark(#e8dbe0,#3b2630);--fill:light-dark(#f7ebef,#2e1922);--ok:light-dark(#11793f,#4fd08f);--ng:light-dark(#c3222c,#ff6d6d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+.wrap{max-width:780px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+.top{background:var(--wine);color:#fff;padding:clamp(22px,4vw,44px) 0 clamp(22px,4vw,36px)}
+.top small{display:block;opacity:.8;font-size:15px}
+h1{font-size:clamp(32px,6.4vw,50px);line-height:1.05;font-weight:900;margin:.15em 0 .5em;letter-spacing:-.02em}
+.subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px}
+.sub{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 16px;text-align:left;color:#fff;min-height:44px}
+.sub b{display:block;font-size:18px}
+.sub span{font-size:14px;opacity:.85}
+.sub[aria-pressed=true]{background:#fff;color:var(--wine);border-color:#fff}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.25);margin-top:8px;overflow:hidden}
+.sub[aria-pressed=true] .bar{background:#ecd6dc}
+.bar i{display:block;height:100%;background:var(--flame)}
+.opts-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 6px}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:none;min-height:44px;padding:0 16px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--wine2);color:#fff}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700}
+.chk input{width:22px;height:22px;accent-color:var(--wine2)}
+.btn{min-height:48px;padding:0 20px;border-radius:12px;font-weight:700;font-size:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.btn.pri{background:var(--wine2);border-color:var(--wine2);color:#fff}
+.btn.big{width:100%;font-size:18px;min-height:56px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.row .btn{flex:1 1 auto}
+.note{color:var(--mut);font-size:14px}
+.qbar{position:sticky;top:0;z-index:2;background:var(--wine);color:#fff}
+.qbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.qbar button{background:none;border:0;color:#fff;font-weight:700;min-height:44px;padding:0 4px}
+.qbar .t{flex:1;font-size:15px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{height:5px;background:rgba(255,255,255,.2)}.prog i{display:block;height:100%;background:var(--flame);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,30px);margin:22px 0}
+.kind{display:inline-block;font-size:13px;font-weight:700;color:var(--wine2);background:var(--fill);border-radius:99px;padding:2px 12px;margin-bottom:10px}
+.q{font-size:clamp(19px,3.6vw,23px);font-weight:700;line-height:1.5;margin:0 0 18px}
+.pass{font-family:'Nanum Myeongjo',serif;font-size:clamp(18px,3.4vw,21px);line-height:2.35;margin:0;word-break:keep-all}
+.bl{font:inherit;font-size:max(16px,1em);font-weight:800;border:0;border-bottom:2.5px solid var(--wine2);background:var(--fill);color:var(--ink);padding:0 4px;margin:0 2px;border-radius:6px 6px 0 0;text-align:center;line-height:1.5;max-width:100%}
+.bl.wide{width:100%;text-align:left;padding:10px 12px;font-family:'Noto Sans KR',sans-serif;border-radius:10px 10px 0 0}
+.bl.ok{border-color:var(--ok);color:var(--ok);background:transparent}
+.bl.ng{border-color:var(--ng);color:var(--ng);animation:sh .3s}
+.bl.rv{border-color:var(--flame);color:var(--flame);background:transparent}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.rounds{display:flex;gap:8px;align-items:center;margin:-4px 0 14px;font-size:14px;font-weight:700;color:var(--mut)}
+.rounds i{width:30px;height:8px;border-radius:4px;background:var(--line)}
+.rounds i.on{background:var(--wine2)}.rounds i.past{background:var(--ok)}
+.opts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.opt{width:100%;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 16px;min-height:52px;font-size:17px;line-height:1.5}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.ng{border-color:var(--ng);background:color-mix(in srgb,var(--ng) 12%,var(--bg))}
+.fb{min-height:1.6em;margin:14px 0 0;font-weight:700}
+.fb.ok{color:var(--ok)}.fb.ng{color:var(--ng)}
+.fb .ans{display:block;font-weight:400;color:var(--ink);margin-top:6px;font-family:'Nanum Myeongjo',serif;font-size:18px}
+.ex{font-size:15px;color:var(--mut);font-weight:400;display:block;margin-top:6px}
+.score{font-size:clamp(44px,10vw,72px);font-weight:900;line-height:1;margin:6px 0}
+.list{list-style:none;padding:0;margin:0}
+.list li{border-top:1px solid var(--line);padding:14px 0}
+.list .qq{font-weight:700}
+.list .aa{font-family:'Nanum Myeongjo',serif;margin-top:4px;font-size:17px}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:1px 10px;margin-right:6px}
+.tag.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.tag.ng{background:color-mix(in srgb,var(--ng) 15%,transparent);color:var(--ng)}
+h2{font-size:22px;margin:28px 0 6px}
+mark{background:none;color:var(--wine2);font-weight:800;border-bottom:2px solid var(--wine2)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<meta name="theme-color" content="#7a1530">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="장로고시">
+<style>.top{padding-top:max(clamp(22px,4vw,44px),calc(env(safe-area-inset-top) + 12px))}.qbar{padding-top:env(safe-area-inset-top)}body{padding-bottom:env(safe-area-inset-bottom)}</style>
+</head>
+<body>
+<main id="app"><div class="top"><div class="wrap"><small>장로과정고시</small><h1>2년급 예상문제</h1></div></div></main>
+<script>
+{
+const SUB={w:'웨슬리의 생애',c:'기독교원리',p:'지혜서(시가서)',b:'바울서신'};
+const KIND={mc:'객관식',short:'단답형',fill:'빈칸 채우기',cloze:'암송 · 3회차'};
+// 문제 데이터. fill의 [[정답|허용답]] 자리는 빈칸이 된다. cloze는 긴 답을 빈칸 위치를 바꿔 3번 채운다.
+const D=[
+{id:'w0',s:'w',t:'mc',q:'존 웨슬리의 인적사항으로 바르지 않은 것은?',o:['그는 1703년 6월 17일 출생했다.','그의 고향은 영국 링컨셔 엡웨드이다.','그의 부친은 사무엘이고 모친은 모니카이다.','그는 열아홉 명의 자녀 중 열다섯 번째이다.'],a:2,ex:'모친은 수잔나이다.'},
+{id:'w1',s:'w',t:'fill',q:'존 웨슬리의 인적사항이다. 빈칸을 채우라.',tx:'존 웨슬리는 [[1703]]년 6월 17일, 영국 [[링컨셔 엡웨드|엡웨드|엡워스|링컨셔 엡워스]]에서, 아버지는 [[사무엘]], 어머니는 [[수잔나]]에게서 열아홉 명의 자녀 중 [[열다섯|15]] 번째로 태어났다.'},
+{id:'w2',s:'w',t:'cloze',q:'1709년 화재에서 극적으로 구출된 웨슬리는 자신을 무엇이라고 불렀는가? (슥 3:2)',a:'불에서 꺼낸 타다 남은 나무토막'},
+{id:'w3',s:'w',t:'mc',q:'1725년은 웨슬리에게 영적으로 중대한 전환이 있었던 해다. 젊은 웨슬리에게 영향을 미친 영성가와 그의 저작이 아닌 것은?',o:['토마스 머튼 『마음의 기도』','윌리엄 로우 『그리스도의 완전』','제레미 테일러 『거룩한 삶과 죽음의 규칙과 연습』','토마스 아켐피스 『그리스도를 본받아』'],a:0},
+{id:'w4',s:'w',t:'cloze',q:'웨슬리가 일기장 맨 앞에 적었던 평생 지침은 무엇인가?',a:'어떤 행동을 할 때마다 그리스도께서 어떻게 하셨는지, 어떻게 하실지를 생각하라. 그리고 그분이 보여 주신 본을 따르라.'},
+{id:'w5',s:'w',t:'fill',q:'홀리클럽(Holy club)의 목적에 대한 서술이다. 빈칸을 채우라.',tx:'홀리클럽의 목적은 거룩한 마음과 생활의 추구를 통해 참된 그리스도인이 되는 것이었다. 이들은 [[성경]]과 경건 서적을 연구하며 그 가르침대로 실천하였으며, 아침저녁으로 [[영적]] 상태를 점검하고, 수요일과 금요일에는 금식했다. 또한 규칙적으로 감옥을 방문하고, [[가난]]하고 [[병든]] 이웃을 돌보았다.'},
+{id:'w6',s:'w',t:'mc',q:'다음 중 모라비안에 대한 설명으로 옳지 않은 것은?',o:['독일 경건주의의 영성을 가진 공동체다.','헤른후트에 본부가 있으며, 지도자는 친첸도르프다.','행함으로 얻은 구원을 강조한다.','폭풍 속에서도 하나님을 신뢰하며 동요하지 않는 모라비안의 모습에 충격을 받았다.'],a:2},
+{id:'w7',s:'w',t:'short',q:'옥스퍼드에서 조지아까지 자기를 부인하고 철저하게 거룩한 삶을 추구했지만 구원 얻는 믿음을 알지 못했던 웨슬리가, 구원에 대한 확신 즉 성령의 내적 증거를 얻게 된 체험은 어디에서의 체험인가?',a:'올더스게이트'},
+{id:'w8',s:'w',t:'cloze',q:'모든 신도회 회원이 지켜야 했던 세 가지 규칙을 쓰라.',a:'첫째, 모든 악을 피하라. 둘째, 선을 행하라. 셋째, 모든 은혜의 수단에 참여하라.'},
+{id:'w9',s:'w',t:'cloze',q:'고된 사역 중에도 웨슬리가 몸과 마음의 건강을 유지할 수 있었던 네 가지 비결은?',a:'운동, 신선한 공기, 규칙적인 수면, 감정의 기복이 없는 것'},
+{id:'w10',s:'w',t:'cloze',q:'웨슬리가 남긴 유언은 무엇인가?',a:'가장 좋은 것은 하나님이 우리와 함께 계시는 것이다.'},
+
+{id:'c1',s:'c',t:'cloze',q:'창조주 하나님이라는 고백에는 세 가지 의미가 있다. 그것은 무엇인가?',a:'첫째, 우주 만물은 피조물인 반면에 하나님은 스스로 존재하시는 영원한 분이다. 둘째, 하나님은 우주 만물과 모든 선함, 아름다움, 사랑, 진리의 근원이시다. 셋째, 자연을 포함한 우주 만물의 주인은 인간이 아닌 하나님이시다.'},
+{id:'c2',s:'c',t:'fill',q:'감리회 신앙고백 2조의 내용이다. 빈칸을 채우라.',tx:'우리는 [[말씀]]이 육신이 되어 우리 가운데 오셔서 [[하나님의 나라|하나님 나라]]를 선포하시고 십자가에 달려 죽으셨다가 [[부활 승천|부활하시고 승천|부활과 승천]] 하심으로 대속자가 되시고 구세주가 되시는 예수 그리스도를 믿습니다.'},
+{id:'c3',s:'c',t:'cloze',q:'예수 그리스도를 대속자와 구세주로 고백하는 것은 어떤 의미가 있는가?',a:'이 고백은 예수께서 우리 죄를 대신 짊어지셔서 죄의 문제를 해결해 주시고 이 세상을 구원해 주시는 분임을 확신하며 믿을 때 가능하다.'},
+{id:'c4',s:'c',t:'fill',q:'빈칸에 들어갈 말을 순서대로 쓰라.',tx:'성령께서는 우리를 [[거듭]]나게 하고, [[거룩]]하게 하며, [[완전]]하게 하는 사역에 있어서 주도적이시다. [[인도자]]로서의 성령님은 우리 안에서 일하신다.'},
+{id:'c5',s:'c',t:'fill',q:'빈칸에 공통으로 들어갈 말은 무엇인가?',tx:'기독교 신앙의 핵심은 [[성경]]을 통해 계시된다. [[성경]]적 진리들은 전통에 의해 조명되며, 체험을 통해 활기를 띠고, 이성에 의해 확인된다.'},
+{id:'c6',s:'c',t:'cloze',q:'성경의 궁극적 저자는 하나님이시라는 말의 의미는 무엇인가?',a:'하나님께서 성령의 감동 가운데 있는 인간 저자를 사용하셔서 성경을 쓰신 것이다. 따라서 직접적인 저자는 인간이라 할지라도 궁극적 저자는 하나님이시다.'},
+{id:'c7',s:'c',t:'short',q:'교회는 그리스도의 몸이다. 따라서 그리스도의 마음과 뜻에 따라 그리스도께서 걸어가셨던 그 길을 걸어가야 한다. 즉 교회는 무엇을 실현하는 신앙 공동체가 되어야 하는가?',a:'제자도'},
+{id:'c8',s:'c',t:'mc',q:'“성화의 과정에서 남아 있는 내적 죄악성은 점점 제거되고 그 빈자리를 거룩한 사랑이 채움으로 우리는 하나님 사랑과 이웃 사랑을 실천하게 된다. 이것이 웨슬리가 말하는 (    )이다.” 빈칸에 들어갈 말은?',o:['성령의 감동','하나님과의 연합','칭의','성경적 거룩'],a:3},
+{id:'c9',s:'c',t:'fill',q:'빈칸에 알맞은 말을 쓰라.',tx:'하나님 앞에서 모든 사람은 [[평등한|평등]] 형제와 자매이다.'},
+{id:'c10',s:'c',t:'cloze',q:'‘의의 최후 승리와 영원한 하나님 나라’는 무엇을 의미하는가?',a:'의의 기준은 하나님이시다. 따라서 의의 최후 승리는 의이신 하나님의 승리를 의미한다. 종말의 때에 하나님께서 의의 최후 승리를 이끌어 내시고 하나님의 정의가 온전히 이루어지는 하나님 나라가 영원히 계속될 것이다.'},
+
+{id:'p1',s:'p',t:'mc',q:'구약성경의 지혜서(시가서)에 포함되지 않는 것은?',o:['아가','시편','예레미야애가','잠언'],a:2,ex:'시가서는 욥기·시편·잠언·전도서·아가. 원본 파일에는 답이 ①로 적혀 있었으나 ③ 예레미야애가로 바로잡았다.'},
+{id:'p2',s:'p',t:'mc',q:'다른 성경과 달리 지혜서(시가서)가 가진 독특한 성격은 무엇인가?',o:['하나님께 올려드리는 최고의 고백','하나님께서 성도들에게 내려 주시는 말씀','지혜의 주제나 시적인 표현이 등장하는 말씀','선인들이 가르치는 교훈적 메시지'],a:0},
+{id:'p3',s:'p',t:'short',q:'지혜서에서 모든 지혜의 근본이 되는 것을 무엇이라고 하는가?',a:'여호와를 경외하는 것',alt:['여호와를 경외함','여호와 경외','여호와를 경외하는것']},
+{id:'p4',s:'p',t:'mc',q:'욥기의 신학적 주제인 신정론을 이해하기 위해 서두에 등장하는 중요 요소는 무엇인가?',o:['욥이 이방인이라는 사실','욥을 의인으로 강조한 이야기들','욥에게 주어진 풍성한 복','욥에게 시험하고자 등장한 사탄'],a:1},
+{id:'p5',s:'p',t:'mc',q:'욥기에서 다양한 각도로 설명하는, 인생이 경험할 수 있는 여러 고난의 종류에 속하지 않는 것은?',o:['인과응보 혹은 권선징악의 개념 하에 발생되는 고난','더 나은 미래를 위한 교육 차원의 고난','자녀들의 잘못으로 인한 부모의 고난','개인의 잘못이 없어도 함께 감당해야 할 공동체적 고난'],a:2},
+{id:'p6',s:'p',t:'mc',q:'오랜 시간에 걸쳐 수집된 시편의 시들 가운데 다윗의 시는 총 몇 편인가?',o:['71편','63편','87편','73편'],a:3},
+{id:'p7',s:'p',t:'mc',q:'잠언이 가장 경계하는 유형의 사람은 어떤 자인가?',o:['교만한 자','어리석은 자','죄를 저지른 자','사악한 자'],a:1},
+{id:'p8',s:'p',t:'mc',q:'잠언에서 표현된 저자에 해당하지 않는 사람은 누구인가?',o:['솔로몬','지혜자','다윗','아굴'],a:2},
+{id:'p9',s:'p',t:'mc',q:'전도서에는 저자의 이름이 등장하지 않지만 전통적으로 누구의 교훈으로 해석하는가?',o:['솔로몬','다윗','이사야','히스기야'],a:0},
+{id:'p10',s:'p',t:'mc',q:'아가는 순탄하지 않았던 남녀 주인공들이 결국 다시 만나는 극적인 모습을 통해 관계에서 무엇이 중요함을 가르치는가?',o:['호소력','책임감','흥미로운 매력','자신감'],a:1},
+
+{id:'b1',s:'b',t:'short',q:'바울이 태어난 고향은 어디인가? (행 21:39)',a:'길리기아의 다소',alt:['길리기아 다소','다소']},
+{id:'b2',s:'b',t:'fill',q:'바울이 예수님을 만난 사건을 회상하며 한 말이다. 빈칸에 공통으로 들어갈 말은? (고전 15:10)',tx:'내가 나 된 것은 [[하나님의 은혜|하나님 은혜]]로 된 것이니 내게 주신 그의 은혜가 헛되지 아니하여 내가 모든 사도보다 더 많이 수고하였으나 내가 한 것이 아니요 오직 나와 함께 하신 [[하나님의 은혜|하나님 은혜]]로라.'},
+{id:'b3',s:'b',t:'cloze',q:'열렬한 유대교 신자였던 바울은 언제 어디에서 부활하신 예수님을 만나 사도로 부름 받는가?',a:'바울은 AD32년 무렵 다메섹 도상에서 부활하신 예수님을 만나 그리스도의 사도로 변화되었다.'},
+{id:'b4',s:'b',t:'cloze',q:'바울이 선교하는 동안 가장 오래 머물렀던 곳은 어디이며 얼마나 머물렀는가?',a:'에베소이며, 약 30개월을 머물렀다.'},
+{id:'b5',s:'b',t:'short',q:'바울이 고린도에서 AD55–56년 무렵 기록하여 겐그레아의 여자 성도 뵈뵈에게 전달하게 한 서신은 무엇인가?',a:'로마서'},
+{id:'b6',s:'b',t:'mc',q:'고린도 교회에서 일어난 구체적인 문제에 해당하지 않는 것은?',o:['성도 사이의 송사','우상 제물의 문제','결혼·이혼·재혼·독신 등의 문제','이방인 선교 문제'],a:3},
+{id:'b7',s:'b',t:'mc',q:'사도 바울이 로마서를 기록한 이유로 적합하지 않은 것은?',o:['로마 교회 교인들과 사귐을 가진 후 스페인으로 선교를 가는 데 후원을 받고 싶었다.','로마에 가기 전에 고린도 교회로 구제금 전달이 잘 될 수 있도록 기도를 부탁하고 싶었다.','바울의 신학을 둘러싼 극심한 논쟁 속에서 로마 교회에 그의 신학을 설명하고 논쟁에서 로마 교회를 얻고 싶었다.','로마 교회 내부에서 벌어지는 교인들 사이의 논쟁에 대해 사도적인 가르침을 주어 해결하고 싶었다.'],a:1},
+{id:'b8',s:'b',t:'short',q:'에베소서의 신학적 관심은 무엇인가?',a:'교회'},
+{id:'b9',s:'b',t:'cloze',q:'바울의 서신들 중에서 옥중서신은 어떤 서신들인가?',a:'에베소서, 빌립보서, 골로새서, 빌레몬서'},
+{id:'b10',s:'b',t:'cloze',q:'바울은 어느 교회의 파송을 받아서 누구와 함께 제1차 선교 여행을 했는가?',a:'바울은 안디옥 교회의 파송을 받아서 바나바, 마가와 함께 1차 선교 여행을 했다.'}
+];
+
+const byId=Object.fromEntries(D.map(d=>[d.id,d]));
+const PART=['으로서의','하심으로','께서는','으로서','에서는','에게서','이시다','에서','으로','이다','이며','이고','께서','에게','까지','부터','처럼','하라','은','는','이','가','을','를','의','에','와','과','로','도','며'].sort((a,b)=>b.length-a.length);
+const KEEP=new Set(['스스로']);
+const STOP=new Set(['첫째','둘째','셋째','그리고','따라서','반면에','것이다','것','약','무렵']);
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').replace(/[\s.,·'"“”‘’()\[\]『』\-–~!?:]/g,'').toLowerCase();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const CIRC='①②③④';
+
+let stats={};
+try{stats=JSON.parse(localStorage.getItem('jangro2-stats')||'{}')||{}}catch(e){}
+const saveStats=()=>{try{localStorage.setItem('jangro2-stats',JSON.stringify(stats))}catch(e){}};
+
+let S={view:'home',subj:'all',mode:'seq',wrongOnly:false,order:[],i:0,res:{},listSubj:'all'};
+let Q=null;
+let wipeArmed=false;
+
+// 긴 답 → 어절 토큰. 조사는 남기고 앞부분(어간)만 빈칸 후보로.
+function toks(text){
+  return text.split(/(\s+)/).filter(x=>x!=='').map(p=>{
+    if(/^\s+$/.test(p))return{sp:p};
+    const m=p.match(/^([“"'(『]*)(.*?)([.,”"')』:?!]*)$/);
+    const core=m[2];let stem=core,suf='';
+    if(!KEEP.has(core))for(const x of PART){if(core.endsWith(x)&&core.length-x.length>=2){stem=core.slice(0,-x.length);suf=x;break}}
+    const cand=core.length>=2&&!STOP.has(core)&&!STOP.has(stem)&&/[가-힣A-Za-z0-9]/.test(stem);
+    return{pre:m[1],stem,suf,post:m[3],cand,g:-1};
+  });
+}
+const inputW=s=>`width:${Math.max(2.4,[...s].length*1.08+1)}em`;
+const blank=(ans,suf)=>`<input class="bl" style="${inputW(ans.split('|')[0])}" data-ans="${esc(ans)}" data-suf="${esc(suf||'')}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="빈칸">`;
+
+function okVal(inp){
+  const v=norm(inp.value);if(!v)return false;
+  const suf=inp.dataset.suf||'';
+  return inp.dataset.ans.split('|').some(a=>v===norm(a)||(suf&&v===norm(a+suf)));
+}
+function okShort(d,val){
+  const v=norm(val);if(!v)return false;
+  return [d.a,...(d.alt||[])].some(a=>v===norm(a))||v.includes(norm(d.a));
+}
+
+/* ---------- 홈 ---------- */
+function poolFor(subj){return D.filter(d=>subj==='all'||d.s===subj)}
+function mastered(list){return list.filter(d=>stats[d.id]?.last===1).length}
+function homeHTML(){
+  const tiles=[['all','전체'],...Object.entries(SUB)].map(([k,n])=>{
+    const L=poolFor(k),m=mastered(L);
+    return `<button class="sub" data-act="subj" data-k="${k}" aria-pressed="${S.subj===k}"><b>${n}</b><span>${L.length}문항 · 맞힌 문제 ${m}</span><div class="bar"><i style="width:${L.length?m/L.length*100:0}%"></i></div></button>`;
+  }).join('');
+  const resume=S.order.length&&S.i<S.order.length&&Object.keys(S.res).length?`<button class="btn big" data-act="resume">이어서 풀기 · ${S.i+1} / ${S.order.length}</button>`:'';
+  return `<div class="top"><div class="wrap"><small>장로과정고시</small><h1>2년급 예상문제</h1><div class="subs">${tiles}</div></div></div>
+  <div class="wrap">
+    <div class="opts-row">
+      <div class="seg" role="group" aria-label="출제 순서"><button data-act="mode" data-k="seq" aria-pressed="${S.mode==='seq'}">순서대로</button><button data-act="mode" data-k="rand" aria-pressed="${S.mode==='rand'}">섞어서</button></div>
+      <label class="chk"><input type="checkbox" id="wrongOnly" ${S.wrongOnly?'checked':''}> 아직 못 맞힌 문제만</label>
+    </div>
+    <div class="row"><button class="btn pri big" data-act="start">시작하기</button></div>
+    ${resume?`<div class="row">${resume}</div>`:''}
+    <p class="note" id="msg"></p>
+    <p class="note">객관식은 보기를 누르면 바로 채점됩니다. 긴 답은 성경 암송처럼 빈칸을 채우는데, 빈칸 위치를 바꿔 가며 세 번 반복합니다. 빈칸에서 Enter를 누르면 다음 빈칸으로 넘어갑니다. 기록은 이 기기의 브라우저에만 저장됩니다.</p>
+    <div class="row"><button class="btn" data-act="list">문제·정답 한눈에 보기</button><button class="btn" data-act="wipe" id="wipe">${wipeArmed?'정말 기록을 지울까요? 한 번 더 누르세요':'풀이 기록 지우기'}</button></div>
+  </div>`;
+}
+
+/* ---------- 문제 ---------- */
+function startQ(){
+  const d=byId[S.order[S.i]];
+  Q={d,done:false,used:false,round:0,rounds:1,roundDone:false,tries:0};
+  if(d.t==='cloze'){
+    Q.tk=toks(d.a);
+    const idx=shuffle(Q.tk.map((t,i)=>t.cand?i:-1).filter(i=>i>=0));
+    Q.rounds=Math.max(1,Math.min(3,idx.length));
+    idx.forEach((ti,k)=>Q.tk[ti].g=k%Q.rounds);
+  }
+  render();
+}
+function fillHTML(d){
+  return d.tx.split(/\[\[(.+?)\]\]/).map((p,i)=>i%2?blank(p,''):esc(p)).join('');
+}
+function clozeHTML(){
+  return Q.tk.map(t=>t.sp!==undefined?' ':esc(t.pre)+(t.g===Q.round?blank(t.stem,t.suf)+esc(t.suf):esc(t.stem+t.suf))+esc(t.post)).join('');
+}
+function quizHTML(){
+  const d=Q.d,n=S.order.length;
+  let body='';
+  if(d.t==='mc')body=`<ol class="opts">${d.o.map((o,i)=>`<li><button class="opt" data-act="pick" data-k="${i}">${CIRC[i]} ${esc(o)}</button></li>`).join('')}</ol>`;
+  if(d.t==='short')body=`<input id="ans" class="bl wide" placeholder="답을 입력하세요" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="답">`;
+  if(d.t==='fill')body=`<p class="pass">${fillHTML(d)}</p>`;
+  if(d.t==='cloze')body=`<div class="rounds">${Array.from({length:Q.rounds},(_,r)=>`<i class="${r<Q.round?'past':r===Q.round?'on':''}"></i>`).join('')}<span>${Q.round+1}회차 / ${Q.rounds}회차</span></div><p class="pass">${clozeHTML()}</p>`;
+  return `<div class="qbar"><div class="wrap"><button data-act="home" aria-label="처음으로">← 처음</button><span class="t">${SUB[d.s]}</span><span>${S.i+1} / ${n}</span></div><div class="prog"><i style="width:${S.i/n*100}%"></i></div></div>
+  <div class="wrap"><div class="card"><span class="kind">${KIND[d.t]}</span><p class="q">${esc(d.q)}</p>${body}<div class="fb" id="fb" role="status"></div><div class="row" id="ctl">${ctlHTML()}</div></div></div>`;
+}
+function ctlHTML(){
+  const d=Q.d,last=S.i>=S.order.length-1;
+  if(Q.done){
+    let x='';
+    if(d.t==='short'&&!S.res[d.id])x+=`<button class="btn" data-act="self">내 답도 맞았어요</button>`;
+    return x+`<button class="btn pri" data-act="next" id="nextBtn">${last?'결과 보기':'다음 문제 →'}</button>`;
+  }
+  if(Q.roundDone)return `<button class="btn pri" data-act="round" id="nextBtn">${Q.round+2}회차 · 빈칸 위치 바꾸기 →</button>`;
+  if(d.t==='mc')return '';
+  return `<button class="btn" data-act="hint">힌트</button><button class="btn" data-act="reveal">정답 보기</button><button class="btn pri" data-act="check">확인</button>`;
+}
+function setCtl(){$('#ctl').innerHTML=ctlHTML();const b=$('#nextBtn');if(b)b.focus({preventScroll:true})}
+function setFb(cls,html){const f=$('#fb');f.className='fb '+cls;f.innerHTML=html}
+function finish(ok){
+  Q.done=true;
+  const id=Q.d.id;S.res[id]=ok;
+  const st=stats[id]||{ok:0,ng:0};st[ok?'ok':'ng']++;st.last=ok?1:0;stats[id]=st;saveStats();
+  setCtl();
+}
+function answerText(d){
+  if(d.t==='mc')return CIRC[d.a]+' '+d.o[d.a];
+  if(d.t==='fill')return d.tx.replace(/\[\[(.+?)\]\]/g,(_,a)=>a.split('|')[0]);
+  return d.a;
+}
+function answerHTML(d){
+  if(d.t==='mc')return esc(CIRC[d.a]+' '+d.o[d.a]);
+  if(d.t==='fill')return d.tx.split(/\[\[(.+?)\]\]/).map((p,i)=>i%2?`<mark>${esc(p.split('|')[0])}</mark>`:esc(p)).join('');
+  return esc(d.a);
+}
+function pick(i){
+  if(Q.done)return;
+  const d=Q.d,ok=i===d.a;
+  $$('.opt').forEach((b,k)=>{if(k===d.a)b.classList.add('ok');else if(k===i)b.classList.add('ng');b.setAttribute('aria-disabled','true')});
+  setFb(ok?'ok':'ng',(ok?'정답입니다':'아쉬워요. 정답은 '+esc(CIRC[d.a]))+(d.ex?`<span class="ex">${esc(d.ex)}</span>`:''));
+  finish(ok);
+}
+function blanks(){return $$('.card input.bl:not(:disabled)')}
+function afterBlanks(){
+  if(blanks().length)return;
+  if(Q.d.t==='cloze'&&Q.round<Q.rounds-1){
+    Q.roundDone=true;setFb(Q.used?'ng':'ok',`${Q.round+1}회차 완료! 이번엔 다른 곳이 빈칸이 됩니다.`);setCtl();return;
+  }
+  const ok=!Q.used;
+  setFb(ok?'ok':'ng',ok?(Q.rounds>1?'세 번 모두 채웠어요. 잘했습니다':'정답입니다'):'정답을 확인했어요. 다음에 다시 도전해 보세요.');
+  finish(ok);
+}
+function check(){
+  if(Q.done||Q.roundDone)return;
+  if(Q.d.t==='short'){
+    const inp=$('#ans');
+    if(okShort(Q.d,inp.value)){inp.classList.remove('ng');inp.classList.add('ok');inp.disabled=true;setFb('ok',`정답입니다<span class="ans">${esc(Q.d.a)}</span>`);finish(!Q.used)}
+    else{Q.tries++;inp.classList.remove('ng');void inp.offsetWidth;inp.classList.add('ng');setFb('ng',inp.value.trim()?'다시 생각해 보세요':'답을 입력하세요');inp.focus()}
+    return;
+  }
+  let wrong=0;
+  blanks().forEach(inp=>{
+    inp.classList.remove('ng');
+    if(okVal(inp)){inp.classList.add('ok');inp.disabled=true}
+    else{wrong++;void inp.offsetWidth;if(inp.value.trim())inp.classList.add('ng')}
+  });
+  if(wrong){const f=blanks()[0];f&&f.focus();setFb('ng',`빈칸 ${wrong}개가 남았어요`);return}
+  afterBlanks();
+}
+function hint(){
+  if(Q.done||Q.roundDone)return;
+  const list=Q.d.t==='short'?[$('#ans')]:blanks();
+  list.forEach(inp=>{
+    const a=(Q.d.t==='short'?Q.d.a:inp.dataset.ans.split('|')[0]);
+    const cur=inp.value.trim();
+    let n=1;while(n<a.length&&cur.startsWith(a.slice(0,n)))n++;
+    if(!(Q.d.t!=='short'&&okVal(inp))){inp.value=a.slice(0,Math.min(n,a.length));inp.classList.remove('ng')}
+  });
+  const f=list.find(x=>!x.disabled);if(f){f.focus();f.setSelectionRange?.(f.value.length,f.value.length)}
+}
+function reveal(){
+  if(Q.done||Q.roundDone)return;
+  Q.used=true;
+  if(Q.d.t==='short'){const inp=$('#ans');inp.disabled=true;setFb('ng',`정답<span class="ans">${esc(Q.d.a)}</span>`);finish(false);return}
+  blanks().forEach(inp=>{if(okVal(inp)){inp.classList.add('ok')}else{inp.value=inp.dataset.ans.split('|')[0];inp.classList.remove('ng');inp.classList.add('rv')}inp.disabled=true});
+  afterBlanks();
+}
+
+/* ---------- 결과 · 목록 ---------- */
+function resultHTML(){
+  const ids=S.order,ok=ids.filter(id=>S.res[id]).length,wrong=ids.filter(id=>S.res[id]===false);
+  return `<div class="top"><div class="wrap"><small>${S.subj==='all'?'전체':SUB[S.subj]} · 결과</small><div class="score">${ok} / ${ids.length}</div><p style="margin:0">${wrong.length?`틀린 문제 ${wrong.length}개를 다시 풀어 보세요.`:'모두 맞혔습니다. 수고하셨어요!'}</p></div></div>
+  <div class="wrap"><div class="row">${wrong.length?`<button class="btn pri" data-act="retry">틀린 문제 다시 풀기</button>`:''}<button class="btn" data-act="home">처음으로</button></div>
+  <ul class="list">${ids.map(id=>{const d=byId[id],r=S.res[id];return `<li><span class="tag ${r?'ok':'ng'}">${r?'맞음':r===false?'틀림':'안 품'}</span><span class="note">${SUB[d.s]}</span><div class="qq">${esc(d.q)}</div><div class="aa">${answerHTML(d)}</div></li>`}).join('')}</ul></div>`;
+}
+function listHTML(){
+  const k=S.listSubj,L=poolFor(k);
+  return `<div class="qbar"><div class="wrap"><button data-act="home">← 처음</button><span class="t">문제·정답 한눈에 보기</span></div></div>
+  <div class="wrap"><div class="opts-row"><div class="seg" role="group" aria-label="과목">${[['all','전체'],...Object.entries(SUB)].map(([kk,n])=>`<button data-act="lsubj" data-k="${kk}" aria-pressed="${k===kk}">${n.replace('(시가서)','')}</button>`).join('')}</div></div>
+  <ul class="list" id="qlist">${L.map((d,i)=>`<li><span class="note">${SUB[d.s]} · ${KIND[d.t]}</span><div class="qq">${i+1}. ${esc(d.q)}</div>${d.t==='mc'?`<div class="note">${d.o.map((o,j)=>esc(CIRC[j]+' '+o)).join('<br>')}</div>`:''}<div class="aa">답) ${answerHTML(d)}</div>${d.ex?`<div class="ex">${esc(d.ex)}</div>`:''}</li>`).join('')}</ul></div>`;
+}
+
+/* ---------- 흐름 ---------- */
+function begin(ids){
+  if(!ids.length){const m=$('#msg');if(m)m.textContent='해당하는 문제가 없습니다. 모두 맞혔어요!';return}
+  S.order=S.mode==='rand'?shuffle(ids):ids;S.i=0;S.res={};S.view='quiz';startQ();scrollTo(0,0);
+}
+function render(){
+  if(S.view==='quiz'&&Q)app.innerHTML=quizHTML();
+  else if(S.view==='result')app.innerHTML=resultHTML();
+  else if(S.view==='list')app.innerHTML=listHTML();
+  else{S.view='home';app.innerHTML=homeHTML()}
+  if(S.view==='quiz'){const f=$('.card input:not(:disabled)');if(f&&matchMedia('(hover:hover)').matches)f.focus({preventScroll:true})}
+}
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act,k=b.dataset.k;
+  if(a!=='wipe')wipeArmed=false;
+  if(a==='subj'){S.subj=k;render()}
+  else if(a==='mode'){S.mode=k;render()}
+  else if(a==='start'){begin(poolFor(S.subj).filter(d=>!S.wrongOnly||stats[d.id]?.last!==1).map(d=>d.id))}
+  else if(a==='resume'){S.view='quiz';startQ()}
+  else if(a==='list'){S.view='list';render();scrollTo(0,0)}
+  else if(a==='lsubj'){S.listSubj=k;render()}
+  else if(a==='wipe'){if(wipeArmed){stats={};saveStats();S.order=[];S.res={};wipeArmed=false}else wipeArmed=true;render()}
+  else if(a==='home'){S.view='home';render();scrollTo(0,0)}
+  else if(a==='pick')pick(+k);
+  else if(a==='check')check();
+  else if(a==='hint')hint();
+  else if(a==='reveal')reveal();
+  else if(a==='self'){const id=Q.d.id;S.res[id]=true;stats[id].ng=Math.max(0,stats[id].ng-1);stats[id].ok++;stats[id].last=1;saveStats();setFb('ok','맞은 것으로 처리했어요'+`<span class="ans">${esc(Q.d.a)}</span>`);setCtl()}
+  else if(a==='round'){Q.round++;Q.roundDone=false;render()}
+  else if(a==='next'){if(S.i<S.order.length-1){S.i++;startQ();scrollTo(0,0)}else{S.view='result';render();scrollTo(0,0)}}
+  else if(a==='retry'){const w=S.order.filter(id=>S.res[id]===false);S.order=w;S.i=0;S.res={};S.view='quiz';startQ();scrollTo(0,0)}
+});
+app.addEventListener('change',e=>{if(e.target.id==='wrongOnly')S.wrongOnly=e.target.checked});
+app.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||e.isComposing||e.keyCode===229)return;
+  const t=e.target;
+  if(t.matches&&t.matches('input.bl')){
+    e.preventDefault();
+    if(t.id==='ans'){check();return}
+    const L=blanks(),i=L.indexOf(t);
+    if(i>=0&&i<L.length-1&&!L.slice(i+1).every(x=>x.value.trim()))L.slice(i+1).find(x=>!x.value.trim()).focus();
+    else check();
+  }
+});
+
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({...S}));
+const boot=d=>{if(d&&d.view)Object.assign(S,d);if(S.view==='quiz'&&S.order.length&&S.i<S.order.length)startQ();else{if(S.view==='quiz')S.view='home';render()}};
+if(hot?.ready)hot.ready(boot);else boot(hot?.data??{});
+}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
