@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>장로고시 2년급 퀴즈</title>
-<meta name="claude:search" content="장로과정고시 2년급 예상문제를 혼자 풀어 보는 퀴즈 앱. 웨슬리의 생애, 기독교원리, 지혜서, 바울서신 네 과목의 객관식·단답형·빈칸 문제를 풀고, 긴 답은 성경 암송처럼 빈칸 위치를 바꿔 가며 세 번 채운다. 포도주색 띠 아래 문제 카드가 놓인 모습이며, 틀린 문제만 다시 풀기와 정답 훑어보기를 지원한다.">
+<title>장로고시 예상문제 퀴즈</title>
+<meta name="claude:search" content="장로과정고시 1·2년급 예상문제를 혼자 풀어 보는 퀴즈 앱. 학년을 고르고 역사서·예언서·복음서·요한서신·기독교교육, 웨슬리의 생애·기독교원리·지혜서·바울서신 과목의 객관식·단답형·빈칸 문제를 풀고, 긴 답은 성경 암송처럼 빈칸 위치를 바꿔 가며 세 번 채운다. 포도주색 띠 아래 문제 카드가 놓인 모습이며, 틀린 문제만 다시 풀기와 정답 훑어보기를 지원한다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&display=swap" rel="stylesheet">
@@ -29,7 +29,8 @@ h1{font-size:clamp(32px,6.4vw,50px);line-height:1.05;font-weight:900;margin:.15e
 .sub[aria-pressed=true] .bar{background:#ecd6dc}
 .bar i{display:block;height:100%;background:var(--flame)}
 .opts-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 6px}
-.seg{display:inline-flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.gseg{display:inline-flex;background:rgba(0,0,0,.22);border-radius:12px;padding:4px;gap:4px;margin-bottom:14px}.gseg button{border:0;background:none;color:#fff;font-weight:700;min-height:40px;padding:0 18px;border-radius:9px}.gseg button[aria-pressed=true]{background:#fff;color:var(--wine)}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--line);border-radius:12px;overflow:hidden}
 .seg button{border:0;background:none;min-height:44px;padding:0 16px;font-weight:700}
 .seg button[aria-pressed=true]{background:var(--wine2);color:#fff}
 .chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700}
@@ -89,10 +90,13 @@ mark{background:none;color:var(--wine2);font-weight:800;border-bottom:2px solid 
 <style>.top{padding-top:max(clamp(22px,4vw,44px),calc(env(safe-area-inset-top) + 12px))}.qbar{padding-top:env(safe-area-inset-top)}body{padding-bottom:env(safe-area-inset-bottom)}</style>
 </head>
 <body>
-<main id="app"><div class="top"><div class="wrap"><small>장로과정고시</small><h1>2년급 예상문제</h1></div></div></main>
+<main id="app"><div class="top"><div class="wrap"><small>장로과정고시</small><h1>예상문제</h1></div></div></main>
 <script>
 {
-const SUB={w:'웨슬리의 생애',c:'기독교원리',p:'지혜서(시가서)',b:'바울서신'};
+const GR={1:{h:'구약(역사서)',r:'구약(예언서)',g:'신약(복음서)',j:'신약(요한서신)',e:'기독교교육'},2:{w:'웨슬리의 생애',c:'기독교원리',p:'지혜서(시가서)',b:'바울서신'}};
+const SUB=Object.assign({},GR[1],GR[2]);
+const GOF=Object.fromEntries(Object.entries(GR).flatMap(([g,o])=>Object.keys(o).map(k=>[k,+g])));
+const short=n=>n.replace('(시가서)','').replace(/^(구약|신약)\((.+)\)$/,'$2');
 const KIND={mc:'객관식',short:'단답형',fill:'빈칸 채우기',cloze:'암송 · 3회차'};
 // 문제 데이터. fill의 [[정답|허용답]] 자리는 빈칸이 된다. cloze는 긴 답을 빈칸 위치를 바꿔 3번 채운다.
 const D=[
@@ -139,12 +143,76 @@ const D=[
 {id:'b7',s:'b',t:'mc',q:'사도 바울이 로마서를 기록한 이유로 적합하지 않은 것은?',o:['로마 교회 교인들과 사귐을 가진 후 스페인으로 선교를 가는 데 후원을 받고 싶었다.','로마에 가기 전에 고린도 교회로 구제금 전달이 잘 될 수 있도록 기도를 부탁하고 싶었다.','바울의 신학을 둘러싼 극심한 논쟁 속에서 로마 교회에 그의 신학을 설명하고 논쟁에서 로마 교회를 얻고 싶었다.','로마 교회 내부에서 벌어지는 교인들 사이의 논쟁에 대해 사도적인 가르침을 주어 해결하고 싶었다.'],a:1},
 {id:'b8',s:'b',t:'short',q:'에베소서의 신학적 관심은 무엇인가?',a:'교회'},
 {id:'b9',s:'b',t:'cloze',q:'바울의 서신들 중에서 옥중서신은 어떤 서신들인가?',a:'에베소서, 빌립보서, 골로새서, 빌레몬서'},
-{id:'b10',s:'b',t:'cloze',q:'바울은 어느 교회의 파송을 받아서 누구와 함께 제1차 선교 여행을 했는가?',a:'바울은 안디옥 교회의 파송을 받아서 바나바, 마가와 함께 1차 선교 여행을 했다.'}
+{id:'b10',s:'b',t:'cloze',q:'바울은 어느 교회의 파송을 받아서 누구와 함께 제1차 선교 여행을 했는가?',a:'바울은 안디옥 교회의 파송을 받아서 바나바, 마가와 함께 1차 선교 여행을 했다.'},
+
+{id:'h1',s:'h',t:'mc',q:'여호수아가 요단강을 건너며 강 가운데서 메고 나온 12개의 돌을 세워 기념한 도시로, ‘애굽에서 받은 수치를 오늘 내가 없애 버렸다’는 뜻을 지닌 도시의 이름은? (수 5:9)',o:['세겜','길갈','벧엘','실로'],a:1},
+{id:'h2',s:'h',t:'cloze',q:'여호수아가 세겜에 모인 이스라엘 백성에게 유언으로 당부했던 말씀을 쓰라. (수 24:14)',a:'여호와를 경외하며 온전함과 진실함으로 그를 섬기라.'},
+{id:'h3',s:'h',t:'fill',q:'사사기는 왕국이 등장하기까지 약 200년 동안 반복된 이스라엘의 역사를 신학적 관점에서 평가한다. 도식의 빈칸을 채우라.',tx:'이스라엘의 [[범죄와 타락|범죄 타락|타락과 범죄]] ▶ 하나님의 [[심판]] ▶ 이스라엘의 [[부르짖음과 회개|부르짖음 회개|회개와 부르짖음]] ▶ 하나님의 [[구원]] ▶ 이스라엘의 재차 [[범죄와 타락|범죄 타락|타락과 범죄]]'},
+{id:'h4',s:'h',t:'mc',q:'미디안 족속과의 싸움에서 승리한 므낫세 지파 출신 기드온의 별명은? (삿 6:32, 7:1)',o:['여룹바알','아비멜렉','이스보셋','므립바알'],a:0},
+{id:'h5',s:'h',t:'mc',q:'이스라엘의 사울과 다윗은 각각 어느 지파 출신인가? (삼상 9:1, 16:1)',o:['유다 – 베냐민','유다 – 에브라임','베냐민 – 유다','베냐민 – 잇사갈'],a:2},
+{id:'h6',s:'h',t:'cloze',q:'다윗은 하나님 앞에서 두 번 큰 죄를 범한다(삼하 11, 24장). 두 번의 범죄 내용을 쓰라.',a:'우리아를 죽이고 그의 아내 밧세바를 취한 것, 하나님을 의지하지 않고 전쟁에 필요한 군인들을 선발하기 위해 인구 조사를 한 것'},
+{id:'h7',s:'h',t:'cloze',q:'북왕국 이스라엘 멸망의 결정적 요인(왕하 17:21)이라는 신학적 평가를 받은 여로보암의 행위는? (왕상 12:29)',a:'베델과 단에 다른 제단을 건축하고 금송아지를 만들어 세운 일'},
+{id:'h8',s:'h',t:'mc',q:'역대상·하는 재건된 예루살렘 성전의 권위와 이를 중심으로 새롭게 시작하는 종교 공동체의 삶의 방향을 제시하려는 의도하에 기록되었다. 이를 위해 강조된 종교적 삶이 아닌 것은?',o:['주요 절기 준수','금욕, 금식과 같은 절제된 삶','율법 규정에 따른 성전 제의 준수','성전 중심의 예배'],a:1},
+{id:'h9',s:'h',t:'mc',q:'다윗은 석 달 동안 오벳에돔의 집에 머물렀던 언약궤를 예루살렘으로 옮길 것을 명령한다. 이때 언약궤를 메고 옮길 수 있는 유일한 사람들은? (대상 15:2)',o:['레위 사람','제사장','성전 성가대','성전 문지기'],a:0},
+{id:'h10',s:'h',t:'short',q:'아브라함이 이삭을 제물로 봉헌하려 했던 장소이자(창 22:2), 솔로몬이 하나님을 위해 성전을 봉헌한 장소는? (대하 3:1)',a:'모리아 산',alt:['모리아산','모리아']},
+
+{id:'r1',s:'r',t:'mc',q:'구약성경의 올바른 순서는 무엇인가?',o:['율법서 – 예언서 – 성문서','예언서 – 율법서 – 성문서','오경 – 역사서 – 지혜서(시가서) – 예언서','역사서 – 오경 – 지혜서(시가서) – 예언서'],a:2},
+{id:'r2',s:'r',t:'mc',q:'예언자의 본질을 가장 잘 설명한 것은?',o:['세상의 이치를 깨달은 자','하나님의 부르심을 받은 자','특별하고 신비로운 지식을 습득한 자','숨겨진 비밀을 알려주는 자'],a:1},
+{id:'r3',s:'r',t:'fill',q:'거짓 예언자에 대한 말씀이다. 빈칸에 들어갈 단어는? (미 3:5)',tx:'내 백성을 유혹하는 선지자들은 이에 물 것이 있으면 평강을 외치나 그 입에 무엇을 채워주지 아니하는 자에게는 [[전쟁]]을 준비하는도다.'},
+{id:'r4',s:'r',t:'mc',q:'북왕국 출신의 유일한 문서 예언자는 누구인가?',o:['나훔','오바댜','학개','호세아'],a:3},
+{id:'r5',s:'r',t:'mc',q:'기원전 8세기 예언자들이 선포한 내용의 핵심은 무엇인가?',o:['사회적 정의와 공의를 실천하라.','하나님은 이스라엘을 결코 멸망시키지 않으신다.','하나님 앞에서 겸손하라.','하나님은 사랑이시기에 우리를 용서하신다.'],a:0},
+{id:'r6',s:'r',t:'fill',q:'빈칸에 들어갈 알맞은 말을 쓰라.',tx:'요나서는 유대인들의 민족주의적이고 배타적인 구원관을 수정한 책으로, [[이방인 선교|이방인선교]]를 위한 획기적인 복음서라고 평가할 수 있다.'},
+{id:'r7',s:'r',t:'mc',q:'‘눈물의 예언자’라는 별명을 가지고 있으며, 남유다가 참혹하게 멸망한 모습을 목격하고 후에 애굽으로 끌려간 예언자는?',o:['스바냐','나훔','하박국','예레미야'],a:3},
+{id:'r8',s:'r',t:'mc',q:'아수르의 압제로 인해 발생한 삶의 고통과 신앙의 회의에 대해 논하며, ‘탄식의 시’로 정의할 수 있는 예언을 선포한 인물은?',o:['하박국','오바댜','스가랴','에스겔'],a:0},
+{id:'r9',s:'r',t:'mc',q:'바벨론 포로에서 돌아온 후 지체되고 있는 성전 건축을 독려하며, 하나님의 영광이 임하는 예루살렘이 되려면 가장 먼저 성전을 건축해야 한다고 선포한 예언자는?',o:['학개','예레미야','나훔','하박국'],a:0},
+{id:'r10',s:'r',t:'mc',q:'메시아 탄생을 선포한 예언자는 누구인가?',o:['미가','호세아','스가랴','요나'],a:0},
+
+{id:'g1',s:'g',t:'cloze',q:'신약성경의 네 복음서 중 공관복음으로 묶는 세 복음서는 무엇이며, 공관복음이라 부르는 이유는 무엇인가?',a:'마태복음, 마가복음, 누가복음. 예수님의 공생애 활동을 지리적, 시간적 측면에서 공통적인 시각으로 바라보고 기록했기 때문이다.',ex:'원본 파일의 답에는 요한복음까지 네 권이 적혀 있었으나, 공관복음은 마태·마가·누가 세 권이므로 요한복음을 뺐다.'},
+{id:'g2',s:'g',t:'cloze',q:'마태복음에서 밝히는 ‘예수’ 이름의 뜻은 무엇인가? (마 1:21)',a:'자기 백성을 그들의 죄에서 구원하신다.'},
+{id:'g3',s:'g',t:'cloze',q:'복음서의 기록 목적을 가장 명확하게 밝히는 구절은 어디인가? 그 구절을 암송하여 쓰라.',a:'요한복음 20장 31절. 오직 이것을 기록함은 너희로 예수께서 하나님의 아들 그리스도이심을 믿게 하려 함이요 또 너희로 믿고 그 이름을 힘입어 생명을 얻게 하려 함이니라.'},
+{id:'g4',s:'g',t:'cloze',q:'예수님께서 제자들에게 삶에 관하여 가르치신 산상설교는 복음서 어디에 나오는가?',a:'마태복음 5~7장'},
+{id:'g5',s:'g',t:'cloze',q:'마가복음에서 예수님을 하나님의 아들이라고 고백한 최초의 사람은 누구이며 어디에 나오는가? 그는 예수님의 어떤 모습을 보고 고백했는가?',a:'마가복음 15장 39절의 이방인 백부장, 곧 로마 군인이다. 십자가에 달려 고통당하며 죽어가는 예수님을 보고 하나님의 아들임을 고백한다.'},
+{id:'g6',s:'g',t:'cloze',q:'요한복음에서 예수님이 맨 처음 행하신 이적은 어디에서 행한 어떤 이적인가?',a:'요한복음 2장 1~11절, 갈릴리 가나에서 물로 포도주를 만드신 이적'},
+{id:'g7',s:'g',t:'cloze',q:'복음서들 중에서 예수님의 하나님 나라 선포를 처음으로 말한 구절을 쓰라.',a:'마가복음 1장 15절. 때가 찼고 하나님의 나라가 가까이 왔으니 회개하고 복음을 믿으라.'},
+{id:'g8',s:'g',t:'cloze',q:'마가복음은 예수님의 진정한 제자 역시 십자가를 져야 한다고 말한다. 예수님이 제자들에게 이것을 요청하는 핵심 구절을 쓰라. (막 8:34)',a:'누구든지 나를 따라오려거든 자기를 부인하고 자기 십자가를 지고 나를 따를 것이니라.'},
+{id:'g9',s:'g',t:'cloze',q:'초대 교회는 도마복음, 유다복음, 베드로복음 등 더 많은 복음서를 기록했다. 이 중 네 개의 복음서만 정경 복음서로 선택한 중요 기준은 무엇인가?',a:'정경 복음서를 선택한 가장 중요한 기준은 사도성이었다. 사도가 기록했는가 하는 형식적인 차원뿐 아니라, 그 내용이 사도들의 선포에 부합한지의 내용적인 차원도 고려되었다. 이런 기준 등을 적용하여 최종적으로 AD367년에 교부 아타나시우스에 의해서 네 개의 복음서를 포함한 27권의 문헌이 신약정경으로 확정되었다.'},
+{id:'g10',s:'g',t:'cloze',q:'구두로 전해지던 복음이 복음서라는 문서 형태로 기록되게 된 이유는 무엇인가?',a:'처음에 사도들은 구원에 관한 기쁜 소식을 구두로 선포하였다. 그러나 시간이 흐르면서 입으로 전하는 복음이 변질되기도 하고 이단들이 악용할 소지도 있었다. 그래서 문서로 기록하여 고정된 형식과 내용을 갖추어 쉽게 변질시키지 못하게 하였다.'},
+
+{id:'j1',s:'j',t:'cloze',q:'신약성경에서 요한이 기록한 것으로 보이는 문헌 다섯 개는 무엇인가?',a:'요한복음, 요한1서, 요한2서, 요한3서, 요한계시록'},
+{id:'j2',s:'j',t:'mc',q:'다음 용어들 중에서 요한서신들에 나오지 않는 단어는?',o:['복음','진리','사랑','세상','아버지'],a:0},
+{id:'j3',s:'j',t:'short',q:'요한3서에서 서신의 수신자 외에 저자가 참된 증인이라고 칭찬한 사람은 누구인가?',a:'데메드리오',alt:['데메트리오']},
+{id:'j4',s:'j',t:'cloze',q:'요한서신은 누가 영생을 얻는다고 가르치는가? (요일 5:11-12)',a:'성육신하신 하나님의 아들을 믿는 자에게는 영생이 있고, 그렇지 않은 자에게는 생명이 없다.'},
+{id:'j5',s:'j',t:'cloze',q:'요한1서 저자는 영원한 생명의 말씀을 어떻게 경험했다고 하는가? (요일 1:1)',a:'저자는 생명의 말씀을 “들은 바요 눈으로 본 바요 자세히 보고 우리의 손으로 만진 바”라고 한다. 이렇게 표현함으로써 생명의 말씀이 그만큼 확실함을 강조한다. 자신의 눈으로 보고, 귀로 듣고, 손으로 만진 것을 증언하기 때문에 그의 증언은 참되다는 것이다.'},
+{id:'j6',s:'j',t:'cloze',q:'요한1서 1장 5절은 하나님을 어떤 분으로 소개하는가?',a:'하나님은 빛이다. 그에게는 어둠이 조금도 없다.'},
+{id:'j7',s:'j',t:'cloze',q:'‘하나님을 안다’는 말의 의미는 무엇인가? (요일 2:3-4)',a:'하나님을 안다는 말은 하나님의 계명을 지키는 것이다.'},
+{id:'j8',s:'j',t:'cloze',q:'요한1서는 하나님의 사랑이 우리에게 어떤 식으로 나타났다고 가르치는가? (요일 4:9)',a:'하나님이 자기의 독생자를 세상에 보내신 것에서 우리는 하나님의 사랑을 알 수 있다.'},
+{id:'j9',s:'j',t:'cloze',q:'요한1서 4장 2~3절이 말하는 ‘적그리스도의 영’을 받은 이들은 어떤 사람들인가?',a:'예수님이 하나님의 아들이시며 그리스도라는 고백을 부정하고, 성육신과 십자가를 부정하는 거짓 사상을 따르는 사람들이다.'},
+{id:'j10',s:'j',t:'cloze',q:'요한1서 5장 18절의 “하나님께로부터 난 자는 다 범죄하지 아니한다”는 말은 무슨 의미인가?',a:'여기서 말하는 범죄는 윤리·도덕적인 범죄가 아닌, 예수 그리스도가 하나님의 아들이 아니라고 부정하는 신앙적인 범죄를 의미한다. 우리는 윤리·도덕적인 차원에서 완전무결하게 살 수는 없지만, 예수님을 하나님의 아들이 아니라고 부정하는 신앙적인 죄는 짓지 않을 수 있다.'},
+
+{id:'e1',s:'e',t:'mc',q:'기독교교육의 개념에 대한 설명 중 바른 것은?',o:['기독교교육은 교회 안에서 이루어지는 교육으로, 부모들의 참여를 독려하지 않는다.','기독교교육을 실시하기 위해서는 교육 상황과 시대 흐름, 학습자의 요구와 변화를 분석하는 일이 필요하다.','기독교교육은 교재를 가지고 성경을 가르치는 체계적인 과정을 의미한다.','기독교교육은 신학이나 교육학을 전공한 전문가들에 의해 수행되는 교육이다.'],a:1},
+{id:'e2',s:'e',t:'mc',q:'기독교 교육현장의 전통적인 구분 영역이 아닌 것은?',o:['학교','가정','교회','학원','사회'],a:3},
+{id:'e3',s:'e',t:'fill',q:'빈칸에 알맞은 말은 무엇인가?',tx:'교육의 장과 경험의 연관성을 설명하는 교육 체계가 [[교육생태계|교육 생태계]]적인 접근이다.'},
+{id:'e4',s:'e',t:'fill',q:'빈칸에 알맞은 말은 무엇인가?',tx:'[[절기 교육|절기교육]]은 다음 세대에게 전통과 변화를 엮어 갈 수 있는 문화·사회적인 고리를 만들어 주었으며, 부모세대의 정신과 가치를 공유하는 중요한 교육 현장이 되었다.'},
+{id:'e5',s:'e',t:'mc',q:'“신앙교육의 가장 원초적인 장은 (    )이다.” 빈칸에 들어갈 단어는?',o:['교회학교','분반공부','예배','가정','사회'],a:3},
+{id:'e6',s:'e',t:'short',q:'고난의 순간마다 “나는 세례 받았다.”를 기억하며 신앙의 정체성을 기억하고자 했던 사람은 누구인가?',a:'마르틴 루터',alt:['루터','마틴 루터','마르틴루터']},
+{id:'e7',s:'e',t:'fill',q:'빈칸에 들어갈 말을 순서대로 쓰라.',tx:'세례는 새로운 [[정체성]]을 가지고 새로운 존재로 태어나는 의식인 동시에 공동체와 하나 되는 [[연대적 체험|연대적체험]]이다.'},
+{id:'e8',s:'e',t:'fill',q:'빈칸에 들어갈 말을 순서대로 쓰라.',tx:'기독교인으로서 예수의 [[제자 의식|제자의식]]을 가지고 책임적인 삶을 살게 하는 방법은 바로 [[삶의 현장]]에서 실천할 수 있는 교육과정을 설계하는 것이다.'},
+{id:'e9',s:'e',t:'fill',q:'빈칸에 들어갈 말을 순서대로 쓰라.',tx:'교회 사역의 다섯 가지 핵심 요소는 [[케리그마]], [[디다케]], 레이투르기아, [[디아코니아]], 코이노니아다.'},
+{id:'e10',s:'e',t:'fill',q:'빈칸에 들어갈 말을 순서대로 쓰라.',tx:'기독교교육학자인 레티 러셀은 교회의 역할을 [[모이는 교회]]와 [[흩어지는 교회]]로 설명하면서 두 가지 사명 모두 중요함을 피력했다.'},
+{id:'e11',s:'e',t:'mc',q:'지역교회로서의 정체성을 실현해 가는 데 꼭 필요한 요소가 아닌 것은?',o:['지역사회에 대한 자부심','소통을 위한 대화 능력','언어를 구분해 사용하는 능력','타자성에 공감하는 태도'],a:0,ex:'원본의 20번과 같은 문제라 한 번만 넣었다.'},
+{id:'e12',s:'e',t:'fill',q:'빈칸에 들어갈 말을 순서대로 쓰라.',tx:'신앙적 앎이 [[삶]]으로 실천되도록 하는 기독교교육은 성경의 내용뿐 아니라 삶의 당면한 현실과 경험들까지 다루는 [[포괄적]]이며 전인적이고 [[통전적인|통전적]] 교육 과정이다.'},
+{id:'e13',s:'e',t:'mc',q:'기독교 가정교육에 관한 논의로 올바른 것은?',o:['가정은 하나님의 은총의 매개다.','가정에서 교사는 아버지다.','히브리 사람들은 가정교육보다 의례교육을 더 중요하게 여겼다.','가정교육은 교회교육보다 하위 개념이다.'],a:0},
+{id:'e14',s:'e',t:'mc',q:'교회와 가정이 교육적 연대를 하지 않을 때 생기는 폐해가 아닌 것은?',o:['교회는 지역사회 내에 교회에 다니지 않는 부모들의 필요를 채워 줄 기회를 놓친다.','피상적인 관계가 교회의 특징이 된다.','교회는 아이들의 삶에 더 큰 영향을 끼칠 수 있는 잠재력을 박탈당한다.','부모들이 신앙교육의 리더로서 막중한 책임감을 가지게 된다.'],a:3},
+{id:'e15',s:'e',t:'mc',q:'교회와 가정의 협력을 강조한 오렌지 교육에 대한 내용이 아닌 것은?',o:['자녀와 부모가 교회에서 동일한 메시지를 배우고 그것을 가정에서 나누는 원포인트 교육을 실시한다.','가정의 회복을 위하여 교회가 적극 돕는다.','다음세대들은 교회 사역에 직접 참여하기보다 개인의 능력과 역량을 키울 수 있는 훈련에 집중한다.','모든 이가 리더가 있는 소그룹에 소속되어 보살핌을 받으며 연대감을 갖는다.'],a:2},
+{id:'e16',s:'e',t:'mc',q:'세례에 대한 설명으로 바르지 않은 것은?',o:['세례는 하나님의 은혜로 살아간다는 고백이다.','세례는 고난과 위기 앞에서 절망하지 않고 기독교인으로 살아가도록 하는 신앙 정체성에 중요한 영향을 끼친다.','세례는 개인적인 신앙 차원에서 중요한 것이지만 신앙공동체에는 큰 영향을 끼치지 않는다.','세례는 신앙 차원에 있어서 어떤 의식보다 중요하다.'],a:2},
+{id:'e17',s:'e',t:'mc',q:'한국기독교 초기의 사경회에 대한 설명으로 틀린 것은?',o:['사경회를 통해 교회는 영향력 있고 사회를 변화시키는 역동체가 되었다.','사경회의 주된 교육 방법은 체계적인 설명을 듣는 강의였다.','사경회는 사회 병폐들에 대한 신앙적 답을 찾고자 하는 노력들을 불러왔다.','사경회는 한국 교회 대부흥운동의 중요 근거가 되었다.'],a:1},
+{id:'e18',s:'e',t:'short',q:'“교육은 공동체 안에서 이루어지는 문화화 과정”이라고 말한 기독교교육학자는 누구인가?',a:'존 웨스터호프 3세',alt:['웨스터호프','존 웨스터호프','웨스터호프 3세']},
+{id:'e19',s:'e',t:'mc',q:'우리나라 가정에 대하여 바르게 설명한 것은?',o:['현대사회의 가정은 다양한 형태로 존재한다.','돌봄의 기능이 갈수록 증가하고 있다.','가정의 경제적 기능이 가장 중요하게 인식되고 있다.','갈수록 가족 간의 결속력이 단단해지고 있다.'],a:0}
 ];
 
 const byId=Object.fromEntries(D.map(d=>[d.id,d]));
 const PART=['으로서의','하심으로','께서는','으로서','에서는','에게서','이시다','에서','으로','이다','이며','이고','께서','에게','까지','부터','처럼','하라','은','는','이','가','을','를','의','에','와','과','로','도','며'].sort((a,b)=>b.length-a.length);
-const KEEP=new Set(['스스로']);
+const KEEP=new Set(['스스로','가까이']);
 const STOP=new Set(['첫째','둘째','셋째','그리고','따라서','반면에','것이다','것','약','무렵']);
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
@@ -152,13 +220,13 @@ const app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').replace(/[\s.,·'"“”‘’()\[\]『』\-–~!?:]/g,'').toLowerCase();
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const CIRC='①②③④';
+const CIRC='①②③④⑤';
 
 let stats={};
 try{stats=JSON.parse(localStorage.getItem('jangro2-stats')||'{}')||{}}catch(e){}
 const saveStats=()=>{try{localStorage.setItem('jangro2-stats',JSON.stringify(stats))}catch(e){}};
 
-let S={view:'home',subj:'all',mode:'seq',wrongOnly:false,order:[],i:0,res:{},listSubj:'all'};
+let S={view:'home',grade:2,subj:'all',mode:'seq',wrongOnly:false,order:[],i:0,res:{},listSubj:'all'};
 let Q=null;
 let wipeArmed=false;
 
@@ -168,7 +236,7 @@ function toks(text){
     if(/^\s+$/.test(p))return{sp:p};
     const m=p.match(/^([“"'(『]*)(.*?)([.,”"')』:?!]*)$/);
     const core=m[2];let stem=core,suf='';
-    if(!KEEP.has(core))for(const x of PART){if(core.endsWith(x)&&core.length-x.length>=2){stem=core.slice(0,-x.length);suf=x;break}}
+    if(!KEEP.has(core))for(const x of PART){if(x==='로'&&core.endsWith('으로'))continue;if(core.endsWith(x)&&core.length-x.length>=2){stem=core.slice(0,-x.length);suf=x;break}}
     const cand=core.length>=2&&!STOP.has(core)&&!STOP.has(stem)&&/[가-힣A-Za-z0-9]/.test(stem);
     return{pre:m[1],stem,suf,post:m[3],cand,g:-1};
   });
@@ -187,15 +255,15 @@ function okShort(d,val){
 }
 
 /* ---------- 홈 ---------- */
-function poolFor(subj){return D.filter(d=>subj==='all'||d.s===subj)}
+function poolFor(subj){return D.filter(d=>subj==='all'?GOF[d.s]===S.grade:d.s===subj)}
 function mastered(list){return list.filter(d=>stats[d.id]?.last===1).length}
 function homeHTML(){
-  const tiles=[['all','전체'],...Object.entries(SUB)].map(([k,n])=>{
+  const tiles=[['all','전체'],...Object.entries(GR[S.grade])].map(([k,n])=>{
     const L=poolFor(k),m=mastered(L);
     return `<button class="sub" data-act="subj" data-k="${k}" aria-pressed="${S.subj===k}"><b>${n}</b><span>${L.length}문항 · 맞힌 문제 ${m}</span><div class="bar"><i style="width:${L.length?m/L.length*100:0}%"></i></div></button>`;
   }).join('');
   const resume=S.order.length&&S.i<S.order.length&&Object.keys(S.res).length?`<button class="btn big" data-act="resume">이어서 풀기 · ${S.i+1} / ${S.order.length}</button>`:'';
-  return `<div class="top"><div class="wrap"><small>장로과정고시</small><h1>2년급 예상문제</h1><div class="subs">${tiles}</div></div></div>
+  return `<div class="top"><div class="wrap"><div class="gseg" role="group" aria-label="학년">${[1,2].map(g=>`<button data-act="grade" data-k="${g}" aria-pressed="${S.grade===g}">${g}년급</button>`).join('')}</div><small>장로과정고시</small><h1>${S.grade}년급 예상문제</h1><div class="subs">${tiles}</div></div></div>
   <div class="wrap">
     <div class="opts-row">
       <div class="seg" role="group" aria-label="출제 순서"><button data-act="mode" data-k="seq" aria-pressed="${S.mode==='seq'}">순서대로</button><button data-act="mode" data-k="rand" aria-pressed="${S.mode==='rand'}">섞어서</button></div>
@@ -322,14 +390,14 @@ function reveal(){
 /* ---------- 결과 · 목록 ---------- */
 function resultHTML(){
   const ids=S.order,ok=ids.filter(id=>S.res[id]).length,wrong=ids.filter(id=>S.res[id]===false);
-  return `<div class="top"><div class="wrap"><small>${S.subj==='all'?'전체':SUB[S.subj]} · 결과</small><div class="score">${ok} / ${ids.length}</div><p style="margin:0">${wrong.length?`틀린 문제 ${wrong.length}개를 다시 풀어 보세요.`:'모두 맞혔습니다. 수고하셨어요!'}</p></div></div>
+  return `<div class="top"><div class="wrap"><small>${S.grade}년급 · ${S.subj==='all'?'전체':SUB[S.subj]} · 결과</small><div class="score">${ok} / ${ids.length}</div><p style="margin:0">${wrong.length?`틀린 문제 ${wrong.length}개를 다시 풀어 보세요.`:'모두 맞혔습니다. 수고하셨어요!'}</p></div></div>
   <div class="wrap"><div class="row">${wrong.length?`<button class="btn pri" data-act="retry">틀린 문제 다시 풀기</button>`:''}<button class="btn" data-act="home">처음으로</button></div>
   <ul class="list">${ids.map(id=>{const d=byId[id],r=S.res[id];return `<li><span class="tag ${r?'ok':'ng'}">${r?'맞음':r===false?'틀림':'안 품'}</span><span class="note">${SUB[d.s]}</span><div class="qq">${esc(d.q)}</div><div class="aa">${answerHTML(d)}</div></li>`}).join('')}</ul></div>`;
 }
 function listHTML(){
   const k=S.listSubj,L=poolFor(k);
-  return `<div class="qbar"><div class="wrap"><button data-act="home">← 처음</button><span class="t">문제·정답 한눈에 보기</span></div></div>
-  <div class="wrap"><div class="opts-row"><div class="seg" role="group" aria-label="과목">${[['all','전체'],...Object.entries(SUB)].map(([kk,n])=>`<button data-act="lsubj" data-k="${kk}" aria-pressed="${k===kk}">${n.replace('(시가서)','')}</button>`).join('')}</div></div>
+  return `<div class="qbar"><div class="wrap"><button data-act="home">← 처음</button><span class="t">${S.grade}년급 문제·정답</span></div></div>
+  <div class="wrap"><div class="opts-row"><div class="seg" role="group" aria-label="과목">${[['all','전체'],...Object.entries(GR[S.grade])].map(([kk,n])=>`<button data-act="lsubj" data-k="${kk}" aria-pressed="${k===kk}">${short(n)}</button>`).join('')}</div></div>
   <ul class="list" id="qlist">${L.map((d,i)=>`<li><span class="note">${SUB[d.s]} · ${KIND[d.t]}</span><div class="qq">${i+1}. ${esc(d.q)}</div>${d.t==='mc'?`<div class="note">${d.o.map((o,j)=>esc(CIRC[j]+' '+o)).join('<br>')}</div>`:''}<div class="aa">답) ${answerHTML(d)}</div>${d.ex?`<div class="ex">${esc(d.ex)}</div>`:''}</li>`).join('')}</ul></div>`;
 }
 
@@ -350,6 +418,7 @@ app.addEventListener('click',e=>{
   const a=b.dataset.act,k=b.dataset.k;
   if(a!=='wipe')wipeArmed=false;
   if(a==='subj'){S.subj=k;render()}
+  else if(a==='grade'){S.grade=+k;S.subj='all';S.listSubj='all';render()}
   else if(a==='mode'){S.mode=k;render()}
   else if(a==='start'){begin(poolFor(S.subj).filter(d=>!S.wrongOnly||stats[d.id]?.last!==1).map(d=>d.id))}
   else if(a==='resume'){S.view='quiz';startQ()}
