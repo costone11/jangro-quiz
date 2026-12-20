@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>장로고시 예상문제 퀴즈</title>
-<meta name="claude:search" content="장로과정고시 1·2년급 예상문제를 혼자 풀어 보는 퀴즈 앱. 학년을 고르고 역사서·예언서·복음서·요한서신·기독교교육, 웨슬리의 생애·기독교원리·지혜서·바울서신 과목의 객관식·단답형·빈칸 문제를 풀고, 긴 답은 성경 암송처럼 빈칸 위치를 바꿔 가며 세 번 채운다. 포도주색 띠 아래 문제 카드가 놓인 모습이며, 틀린 문제만 다시 풀기와 정답 훑어보기를 지원한다.">
+<meta name="claude:search" content="장로과정고시 신천급·1년급·2년급 예상문제를 혼자 풀어 보는 퀴즈 앱. 학년을 고르고 구약·신약개론, 교리와 장정, 감리교회사, 설교학, 임원지침, 역사서·예언서·복음서·요한서신·기독교교육, 웨슬리의 생애·기독교원리·지혜서·바울서신 과목의 객관식·단답형·빈칸 문제를 풀고, 긴 답은 성경 암송처럼 빈칸 위치를 바꿔 가며 세 번 채운다. 포도주색 띠 아래 문제 카드가 놓인 모습이며, 틀린 문제만 다시 풀기와 정답 훑어보기를 지원한다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#170c11);--ink:light-dark(#1f1418,#f4eaee);--mut:light-dark(#6e5c63,#b8a4ac);--wine:#7a1530;--wine2:light-dark(#7a1530,#d24a6b);--flame:light-dark(#d8381f,#ff7a5c);--card:light-dark(#fbf6f7,#22131a);--line:light-dark(#e8dbe0,#3b2630);--fill:light-dark(#f7ebef,#2e1922);--ok:light-dark(#11793f,#4fd08f);--ng:light-dark(#c3222c,#ff6d6d)}
 :root[data-grade="1"]{--bg:light-dark(#ffffff,#0b111d);--wine:#183f7c;--wine2:light-dark(#183f7c,#6f9de8);--flame:light-dark(#e0912a,#ffb45c);--card:light-dark(#f5f8fc,#111a2a);--line:light-dark(#d8e1ee,#25344d);--fill:light-dark(#e9f0f9,#18253c)}
+:root[data-grade="0"]{--bg:light-dark(#ffffff,#110b1b);--wine:#4a2a7a;--wine2:light-dark(#4a2a7a,#b18ae8);--flame:light-dark(#d9962b,#f5bf5c);--card:light-dark(#f8f5fc,#1a1228);--line:light-dark(#e2daee,#33264a);--fill:light-dark(#f0e9f9,#261a3b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%}
@@ -63,6 +64,7 @@ h1{font-size:clamp(32px,6.4vw,50px);line-height:1.05;font-weight:900;margin:.15e
 .rounds i.on{background:var(--wine2)}.rounds i.past{background:var(--ok)}
 .opts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .opt{width:100%;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 16px;min-height:52px;font-size:17px;line-height:1.5}
+.opt[aria-pressed=true]{border-color:var(--wine2);background:var(--fill);font-weight:700}
 .opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
 .opt.ng{border-color:var(--ng);background:color-mix(in srgb,var(--ng) 12%,var(--bg))}
 .fb{min-height:1.6em;margin:14px 0 0;font-weight:700}
@@ -73,6 +75,7 @@ h1{font-size:clamp(32px,6.4vw,50px);line-height:1.05;font-weight:900;margin:.15e
 .list{list-style:none;padding:0;margin:0}
 .list li{border-top:1px solid var(--line);padding:14px 0}
 .list .qq{font-weight:700}
+.list .aa,.fb .ans{white-space:pre-line}
 .list .aa{font-family:'Nanum Myeongjo',serif;margin-top:4px;font-size:17px}
 .tag{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:1px 10px;margin-right:6px}
 .tag.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
@@ -94,11 +97,13 @@ mark{background:none;color:var(--wine2);font-weight:800;border-bottom:2px solid 
 <main id="app"><div class="top"><div class="wrap"><small>장로과정고시</small><h1>예상문제</h1></div></div></main>
 <script>
 {
-const GR={1:{h:'구약(역사서)',r:'구약(예언서)',g:'신약(복음서)',j:'신약(요한서신)',e:'기독교교육'},2:{w:'웨슬리의 생애',c:'기독교원리',p:'지혜서(시가서)',b:'바울서신'}};
-const SUB=Object.assign({},GR[1],GR[2]);
+const GR={0:{o:'구약개론',n:'신약개론',d:'교리와 장정',m:'감리교회사',k:'설교학',i:'임원지침'},1:{h:'구약(역사서)',r:'구약(예언서)',g:'신약(복음서)',j:'신약(요한서신)',e:'기독교교육'},2:{w:'웨슬리의 생애',c:'기독교원리',p:'지혜서(시가서)',b:'바울서신'}};
+const SUB=Object.assign({},GR[0],GR[1],GR[2]);
 const GOF=Object.fromEntries(Object.entries(GR).flatMap(([g,o])=>Object.keys(o).map(k=>[k,+g])));
+const GL=g=>g?g+'년급':'신천급';
+const TC={0:'#4a2a7a',1:'#183f7c',2:'#7a1530'};
 const short=n=>n.replace('(시가서)','').replace(/^(구약|신약)\((.+)\)$/,'$2');
-const KIND={mc:'객관식',short:'단답형',fill:'빈칸 채우기',cloze:'암송 · 3회차'};
+const KIND={mc:'객관식',multi:'모두 고르기',short:'단답형',fill:'빈칸 채우기',cloze:'암송 · 3회차'};
 // 문제 데이터. fill의 [[정답|허용답]] 자리는 빈칸이 된다. cloze는 긴 답을 빈칸 위치를 바꿔 3번 채운다.
 const D=[
 {id:'w0',s:'w',t:'mc',q:'존 웨슬리의 인적사항으로 바르지 않은 것은?',o:['그는 1703년 6월 17일 출생했다.','그의 고향은 영국 링컨셔 엡웨드이다.','그의 부친은 사무엘이고 모친은 모니카이다.','그는 열아홉 명의 자녀 중 열다섯 번째이다.'],a:2,ex:'모친은 수잔나이다.'},
@@ -208,7 +213,125 @@ const D=[
 {id:'e16',s:'e',t:'mc',q:'세례에 대한 설명으로 바르지 않은 것은?',o:['세례는 하나님의 은혜로 살아간다는 고백이다.','세례는 고난과 위기 앞에서 절망하지 않고 기독교인으로 살아가도록 하는 신앙 정체성에 중요한 영향을 끼친다.','세례는 개인적인 신앙 차원에서 중요한 것이지만 신앙공동체에는 큰 영향을 끼치지 않는다.','세례는 신앙 차원에 있어서 어떤 의식보다 중요하다.'],a:2},
 {id:'e17',s:'e',t:'mc',q:'한국기독교 초기의 사경회에 대한 설명으로 틀린 것은?',o:['사경회를 통해 교회는 영향력 있고 사회를 변화시키는 역동체가 되었다.','사경회의 주된 교육 방법은 체계적인 설명을 듣는 강의였다.','사경회는 사회 병폐들에 대한 신앙적 답을 찾고자 하는 노력들을 불러왔다.','사경회는 한국 교회 대부흥운동의 중요 근거가 되었다.'],a:1},
 {id:'e18',s:'e',t:'short',q:'“교육은 공동체 안에서 이루어지는 문화화 과정”이라고 말한 기독교교육학자는 누구인가?',a:'존 웨스터호프 3세',alt:['웨스터호프','존 웨스터호프','웨스터호프 3세']},
-{id:'e19',s:'e',t:'mc',q:'우리나라 가정에 대하여 바르게 설명한 것은?',o:['현대사회의 가정은 다양한 형태로 존재한다.','돌봄의 기능이 갈수록 증가하고 있다.','가정의 경제적 기능이 가장 중요하게 인식되고 있다.','갈수록 가족 간의 결속력이 단단해지고 있다.'],a:0}
+{id:'e19',s:'e',t:'mc',q:'우리나라 가정에 대하여 바르게 설명한 것은?',o:['현대사회의 가정은 다양한 형태로 존재한다.','돌봄의 기능이 갈수록 증가하고 있다.','가정의 경제적 기능이 가장 중요하게 인식되고 있다.','갈수록 가족 간의 결속력이 단단해지고 있다.'],a:0},
+
+{id:'o1',s:'o',t:'cloze',q:'오경을 구성하는 다섯 책을 쓰라.',a:'창세기, 출애굽기, 레위기, 민수기, 신명기'},
+{id:'o4',s:'o',t:'cloze',q:'안식년(면제년)의 의미를 설명하라.',a:'매 7년마다 땅을 휴경하고 사회적 약자들을 위해 꾸어준 돈을 탕감하는 해'},
+{id:'o5',s:'o',t:'cloze',q:'희년의 의미를 설명하라.',a:'일곱 번째 맞는 안식년의 다음 해, 즉 오십 년째의 해를 말한다. 이때 모든 사람에게 해방을 선포하고, 토지와 가옥을 본래의 소유자에게 되돌려 주었다.'},
+{id:'o10',s:'o',t:'cloze',q:'출애굽기 20장에 나오는 십계명을 순서대로 쓰라.',a:'1계명: 너는 나 외에는 다른 신들을 네게 두지 말라\n2계명: 너를 위하여 새긴 우상을 만들지 말고 또 위로 하늘에 있는 것이나 아래로 땅에 있는 것이나 땅 아래 물속에 있는 것의 어떤 형상도 만들지 말며 그것들에게 절하지 말며 그것들을 섬기지 말라\n3계명: 너는 네 하나님 여호와의 이름을 망령되게 부르지 말라\n4계명: 안식일을 기억하여 거룩하게 지키라\n5계명: 네 부모를 공경하라\n6계명: 살인하지 말라\n7계명: 간음하지 말라\n8계명: 도둑질하지 말라\n9계명: 네 이웃에 대하여 거짓 증거하지 말라\n10계명: 네 이웃의 집을 탐내지 말라'},
+{id:'o11',s:'o',t:'cloze',q:'구약성경에 나타나는 3대 절기는 무엇인가?',a:'유월절(무교절), 칠칠절(맥추절, 오순절), 초막절(장막절, 수장절)'},
+{id:'o12',s:'o',t:'cloze',q:'성막에 대해 설명하라.',a:'출애굽한 이스라엘이 광야생활 중 지은 이동식 예배 장소로, 건축 계획에서부터 하나님의 주도하에 이루어졌다. 하나님이 이스라엘 백성 중에 거하심, 즉 이스라엘의 삶의 한복판에서 자기 백성과 거주지를 같이 하시며 동행하심을 상징한다.'},
+{id:'o14',s:'o',t:'cloze',q:'신명기 6장에 나오는 ‘쉐마’ 구절을 쓰고 설명하라. (신 6:4-5)',a:'이스라엘아 들으라 우리 하나님 여호와는 오직 유일한 여호와이시니 너는 마음을 다하고 뜻을 다하고 힘을 다하여 네 하나님 여호와를 사랑하라.\n이는 신명기 전체를 대표하는 말씀으로, 구약의 이스라엘 신앙을 잘 요약해 주고 있다.'},
+{id:'o19',s:'o',t:'fill',q:'남북 왕국의 초대 왕 이름을 각각 쓰라.',tx:'남유다 – [[르호보암]] / 북이스라엘 – [[여로보암]]'},
+{id:'o21',s:'o',t:'fill',q:'남유다 왕국에서 가장 좋은 평가를 받는 두 왕의 이름은 무엇인가?',tx:'[[히스기야]], [[요시야]]'},
+{id:'o22',s:'o',t:'cloze',q:'히스기야가 없앤 느후스단에 대해 설명하라.',a:'광야 시절 모세가 만들었던 놋뱀으로, 왕국 시대까지 보존되어 백성이 여전히 놋뱀을 향해 분향하자 종교 개혁을 일으킨 히스기야가 그것을 과감히 부수고 붙인 이름이다. 느후스단은 ‘놋조각’이라는 뜻이다.'},
+{id:'o24',s:'o',t:'short',q:'아닥사스다 왕 때에 유다 총독이 되어 예루살렘 성벽을 재건한 사람은 누구인가?',a:'느헤미야'},
+{id:'o25',s:'o',t:'fill',q:'네 번에 걸쳐 포로에서 돌아온 귀향민들의 지도자 이름을 순서대로 쓰라.',tx:'1차 – [[세스바살]] / 2차 – [[스룹바벨]]과 [[여호수아|예수아]] / 3차 – [[에스라]] / 4차 – [[느헤미야]]'},
+{id:'o26',s:'o',t:'cloze',q:'에스더에 나타나는 절기 이름과 그 유래에 대해 쓰라.',a:'부림절. 바사(페르시아) 시대에 총리대신 하만이 유대인들을 전멸시키기 위해 말살할 날짜를 제비 뽑아(히브리어 부르) 정한 것에서 유래된 절기이다. 죽을 수밖에 없었던 유대인들은 죽음의 위협에서 하나님이 구원해 주신 것을 기념하여 서로 음식과 선물을 나누며 기쁨의 축제로 지켰다.'},
+{id:'o27',s:'o',t:'cloze',q:'지혜서(시가서) 다섯 권의 이름을 순서대로 쓰고 배열 원칙에 대해 간략히 설명하라.',a:'욥기, 시편, 잠언, 전도서, 아가.\n배열 원칙은 사람이 태어난 시대 순서(욥, 다윗, 솔로몬)를 따랐다.'},
+{id:'o29',s:'o',t:'cloze',q:'시편 23편을 암송하라. (시험에서는 떠오르는 한 구절을 쓰면 된다)',a:'1 여호와는 나의 목자시니 내게 부족함이 없으리로다\n2 그가 나를 푸른 풀밭에 누이시며 쉴 만한 물 가로 인도하시는도다\n3 내 영혼을 소생시키시고 자기 이름을 위하여 의의 길로 인도하시는도다\n4 내가 사망의 음침한 골짜기로 다닐지라도 해를 두려워하지 않을 것은 주께서 나와 함께 하심이라 주의 지팡이와 막대기가 나를 안위하시나이다\n5 주께서 내 원수의 목전에서 내게 상을 차려 주시고 기름을 내 머리에 부으셨으니 내 잔이 넘치나이다\n6 내 평생에 선하심과 인자하심이 반드시 나를 따르리니 내가 여호와의 집에 영원히 살리로다'},
+{id:'o31',s:'o',t:'short',q:'“처녀가 잉태하여 아들을 낳을 것이요 그의 이름을 임마누엘이라 하리라”고 말한 예언자는 누구인가?',a:'이사야'},
+{id:'o34',s:'o',t:'fill',q:'빈칸에 들어갈 말을 순서대로 쓰라.',tx:'호세아는 이스라엘이 부패와 우상 숭배에 젖어 있는 것에 대해 이스라엘 백성에게 [[진실]]과 [[인애]] 그리고 [[하나님을 아는 지식]]이 없기 때문임을 지적했다.'},
+{id:'o36',s:'o',t:'cloze',q:'요나서의 핵심 메시지를 설명하라.',a:'하나님의 사랑과 은총, 구원을 이스라엘만 독점할 수 없다는 사실과 이스라엘의 증오 대상이었던 니느웨 사람들이 회개하자 하나님이 징벌을 거두고 용서하신 사실을 통해 회개의 중요성을 일러준다.'},
+{id:'o37',s:'o',t:'cloze',q:'구약성경에 등장하는 ‘남은 자’ 사상에 대해 간략히 설명하라.',a:'혼돈과 멸망, 심판의 시기에도 하나님이 구원하시는 소수의 의인들은 늘 존재한다는 사상으로, 구약성경 전반에 걸쳐 나타난다.',ex:'창세기, 에스겔, 이사야, 아모스, 스바냐 등'},
+{id:'o40',s:'o',t:'cloze',q:'금식에 대한 스가랴의 말씀을 요약하라.',a:'포로기 이후 유대인들이 중요한 종교생활로 여긴 금식에 대해, 금식 규례를 지키는 것보다 하나님의 의, 윤리적 요구에 순종하는 것이 더 중요함을 전파했다. 금식을 철저히 할지라도 믿음이 결여된 형식적인 종교생활은 기만에 불과하고, 하나님의 말씀을 따라 진실, 인애, 긍휼을 베푸는 생활을 할 때 하나님은 성실과 정의로 그들의 하나님이 되어주실 것이다.'},
+
+{id:'n1',s:'n',t:'fill',q:'빈칸에 알맞은 말을 쓰라.',tx:'성서는 [[살아 계신]] 하나님의 말씀이다.'},
+{id:'n4',s:'n',t:'fill',q:'빈칸에 알맞은 말을 쓰라.',tx:'성서를 읽을 때 주체는 읽는 내가 아니라 말씀하시는 [[하나님]]이시다.'},
+{id:'n5',s:'n',t:'fill',q:'빈칸에 알맞은 말을 쓰라.',tx:'구약성서가 하나님의 약속의 책이라면, 신약성서는 약속의 [[성취|완성|성취 또는 완성]]의 책이다.'},
+{id:'n7',s:'n',t:'fill',q:'산상설교에서 무엇이 가난한 자는 어떤 복이 있다고 했는가? (마 5:3)',tx:'[[심령]]이 가난한 자는 복이 있나니 [[천국]]이 그들의 것임이요.'},
+{id:'n12',s:'n',t:'short',q:'빌립보서 3장 7~9절에서 바울은 자신이 그리스도를 위하여 지금까지 가지고 있던 모든 것을 무엇으로 여긴다고 했는가?',a:'배설물'},
+{id:'n13',s:'n',t:'short',q:'사도 바울은 자신이 만일 복음을 전하지 않으면 자신에게 무엇이 있을 것이라고 고백했는가? (고전 9:16)',a:'화가 있을 것',alt:['화','화가 있으리라','화가 있을 것이로다']},
+{id:'n15',s:'n',t:'fill',q:'빈칸에 알맞은 말을 쓰라. (고전 1:18-25)',tx:'바울은 그리스도의 십자가가 유대인들에게는 걸림돌이지만, 믿는 자들에게는 하나님의 [[능력]]과 [[지혜]]라고 고백한다.'},
+{id:'n16',s:'n',t:'fill',q:'고린도후서 6장 2절에서 바울이 선포한 말씀이다. 빈칸을 채우라.',tx:'보라 지금은 은혜 받을 만한 때요, 보라 지금은 [[구원의 날]]이로다.'},
+{id:'n23',s:'n',t:'fill',q:'빈칸에 알맞은 말을 쓰라.',tx:'요한복음의 저자는 그리스도는 모르는 것을 알게 해 주시기에 빛이 되시고, 보게 해 주시는 그 빛이 곧 [[생명]]이라고 말한다.'},
+{id:'n24',s:'n',t:'fill',q:'빈칸에 알맞은 말을 쓰라.',tx:'요한복음 1장 5절은 말씀이 세상에 오셨지만 세상이 [[어둠|어두움]] 때문에 빛이신 그분을 알지 못했다고 말하고 있다.'},
+{id:'n26',s:'n',t:'fill',q:'빈칸에 알맞은 말을 쓰라.',tx:'육적 세계에서 벗어나서 새 피조물이 된다는 것은 ‘나’를 중심으로 하는 삶에서 [[그리스도]]를 중심으로 중심축이 이동하는 삶을 의미한다.'},
+{id:'n27',s:'n',t:'fill',q:'빈칸에 알맞은 말을 쓰라.',tx:'하나님의 말씀에 귀를 기울이는 순간, 우리는 내면 깊은 곳에서 육적 사고 너머에 존재하는 [[신비한 세상]]을 보게 된다.'},
+{id:'n28',s:'n',t:'fill',q:'빈칸에 알맞은 말을 쓰라.',tx:'요한복음 3장에서 예수님은 니고데모에게 ‘육으로 나는 것’과 ‘영으로 나는 것’에 대해 말씀하신다. ‘육으로 나는 것’은 현 존재의 육체성이며 비본래적인 것이고, ‘영으로 나는 것’은 본래적이며 [[본질적]]인 것이다.'},
+{id:'n30',s:'n',t:'fill',q:'빈칸에 알맞은 말을 쓰라.',tx:'그리스도 안에서 [[거듭남]]이란 눈에 보이는 현상의 세계가 전부가 아니며, 모든 것을 새롭게 다시 보게 된다는 사실을 깨닫는 것이다.'},
+{id:'n31',s:'n',t:'short',q:'예수님은 정말로 보아야 할 것은 보지 못하면서 스스로 본다고 착각하는 바리새인에게 무엇이라고 말씀하셨는가? (요 9:41)',a:'죄가 그대로 있다',alt:['죄가 그대로 있느니라']},
+{id:'n32',s:'n',t:'short',q:'요한복음 13장 34절에서 예수님이 주신 새 계명은 무엇인가?',a:'서로 사랑하라',alt:['서로 사랑하는 것']},
+{id:'n33',s:'n',t:'fill',q:'빈칸에 알맞은 말을 쓰라.',tx:'서로 사랑하면 우리는 [[예수님의 제자|예수의 제자]]라는 사실을 깨닫게 된다.'},
+{id:'n35',s:'n',t:'fill',q:'빈칸에 알맞은 말을 쓰라.',tx:'예수님은 모든 형태의 억압의 질곡에 묶여 있는 자들을 자유롭게 하시며 [[해방]]시키고자 노력하셨다.'},
+{id:'n36',s:'n',t:'fill',q:'빈칸에 알맞은 말을 쓰라.',tx:'예수님을 그리스도로 고백한 제자들은 예수께서 ‘하나님의 일’을 하셨듯이 그 뜻을 받들어 복음 사역을 지속했다. 그 결과 오늘날에도 지속되는 [[교회]] 공동체가 생겼다.'},
+{id:'n40',s:'n',t:'fill',q:'빈칸에 알맞은 말을 쓰라.',tx:'사도 바울은 자신을 예수님의 [[흔적을 지닌 자]]로 표현하며, 세상에 대해서는 그리스도와 함께 죽고 하나님께 대하여는 매일 부활한다고 고백하였다.'},
+
+{id:'d1',s:'d',t:'fill',q:'빈칸에 들어갈 말을 순서대로 쓰라.',tx:'감리회 교리와 장정의 기본 체제는 의회제도에 기초한 [[감독제]]이며, [[감독]]이 중심이 되는 [[중앙집권]]제다.'},
+{id:'d2',s:'d',t:'mc',q:'루터는 중세 가톨릭교회가 선행으로 의로워질 수 있다고 가르친 것을 비판하면서 오직 무엇으로 의롭다 함을 얻는다고 주장했는가?',o:['믿음','소망','사랑','의'],a:0},
+{id:'d3',s:'d',t:'fill',q:'빈칸에 들어갈 단어들을 쓰라.',tx:'웨슬리는 39개조 중에서 칼빈의 [[예정]]론이 들어간 17조, 칼빈의 출교 정신을 반영한 33조, 영국국교로서 영국 [[성공회]]가 세속 권세에 복종할 것을 강조한 37조 등 모두 14개조를 삭제하고 [[25개조|25]]로 감리회의 종교 강령을 확정했다.'},
+{id:'d4',s:'d',t:'fill',q:'종교의 강령 ‘제9조 사람을 의롭게 하심’의 내용을 완성하라.',tx:'하나님 앞에서 우리가 의롭다 하심을 얻은 것은 오직 구주 예수 그리스도의 [[공로]]로 인하여 [[믿음]]으로 말미암음이요, 우리의 행한 것이나 당연히 얻을 것을 인함이 아니다. 그런즉 우리가 [[믿음]]으로만 의롭다 함을 얻는다 하는 것이 가장 유익하고 위로가 넘치는 도리이다.'},
+{id:'d5',s:'d',t:'fill',q:'종교의 강령 ‘제16조 성례’에서 성례로 인정하는 두 가지를 쓰라.',tx:'[[세례]]와 [[주의 만찬|성찬|성만찬]]'},
+{id:'d6',s:'d',t:'cloze',q:'감리교 신앙의 강조점 일곱 가지를 쓰라.',a:'① 선행적 은혜, ② 칭의와 확증, ③ 성화와 완전, ④ 믿음과 선행, ⑤ 은혜의 수단과 교회, ⑥ 선교와 봉사, ⑦ 세상의 종말과 하나님 나라'},
+{id:'d7',s:'d',t:'fill',q:'빈칸에 들어갈 단어들을 쓰라.',tx:'기독교대한감리회는 진정한 [[기독교회]], 진정한 감리교회, 진정한 한국 교회가 되기 위하여 기독교 신앙의 핵심이 [[성경]]에 계시되었고, 전통에 의해 조명되고, 개인적 경험에 의해 살아 움직이게 되며, 이성에 의해 확인된다는 [[웨슬리]]의 유산을 계승하여 복음이 한국문화에 뿌리 내려 열매 맺게 하는 신학을 수립해야 할 것이다.'},
+{id:'d8',s:'d',t:'cloze',q:'교인을 어떻게 구분하는지 쓰라.',a:'① 원입인, ② 세례아동, ③ 세례인, ④ 입교인'},
+{id:'d9',s:'d',t:'cloze',q:'평신도 임원은 어떻게 구분하는가?',a:'① 집사, ② 권사, ③ 장로'},
+{id:'d10',s:'d',t:'cloze',q:'사역자와 교역자는 어떻게 구분하는가?',a:'사역자는 심방전도사와 교육사로 구분하고, 교역자는 연회 정회원, 준회원, 협동회원, 서리담임자 및 전도사로 구분한다.'},
+{id:'d11',s:'d',t:'cloze',q:'개체교회의 부서 일곱 가지를 쓰라.',a:'① 선교부, ② 교육부, ③ 사회봉사부, ④ 예배부, ⑤ 문화부, ⑥ 재무부, ⑦ 관리부'},
+{id:'d12',s:'d',t:'cloze',q:'교인이 준행해야 하는 의무 다섯 가지 이상을 쓰라. (열 가지 모두 암송)',a:'① 예수 그리스도를 구주로 사람들에게 증거한다.\n② 매일 성경을 읽으며 기도한다.\n③ 예배, 기도회, 속회, 교회학교, 사경회, 부흥회, 그 밖의 모든 은혜 받는 집회에 참석한다.\n④ 감리회의 「교리와 장정」을 공부하고 이를 지킨다.\n⑤ 교회에 헌금과 교회 사업에 대한 의무금을 낸다.\n⑥ 교회의 임원이나 직무를 맡았을 때에는 충실하게 이를 수행한다.\n⑦ 감리회에서 발행하는 기관지와 서적 등을 구독한다.\n⑧ 교인은 지역사회에서 섬기는 일에 솔선수범한다.\n⑨ 교인은 환경을 사랑하고 보존하는 일에 솔선수범한다.\n⑩ 교인은 사회신경을 준수하며, 한 남자와 한 여자의 결혼을 통해 구성된 가정의 신성함을 존중한다.'},
+{id:'d13',s:'d',t:'cloze',q:'개체교회의 권사의 정수에 대하여 쓰라.',a:'입교인 10명에 1명의 비율로 선출한다. 입교인 10명이 되지 못하는 경우에는 1명의 권사를 선출할 수 있다. 또 60세 이상 된 권사는 정수에서 제외하고 그 해당 수의 권사를 선출할 수 있다.',ex:'2021년 34차 입법의회에서 결의'},
+{id:'d14',s:'d',t:'cloze',q:'개체교회가 선출할 수 있는 장로의 정수에 대하여 쓰라.',a:'입교인 30명에 1명의 비율로 선출한다. 다만, 입교인 수가 30명에 미달하는 교회도 1명의 장로를 선출할 수 있다. 65세 이상 된 장로는 정수에서 제외하고 그 해당 수의 장로를 선출할 수 있다.'},
+{id:'d15',s:'d',t:'fill',q:'장로의 은퇴 기준에 대한 내용이다. 빈칸을 채우라.',tx:'장로는 [[2]]월 말 기준으로 [[70]]세가 된 당해 연도 지방회에서 은퇴할 수 있다. 다만 [[65]]세 이상이면 자원 은퇴할 수 있다.'},
+{id:'d16',s:'d',t:'cloze',q:'감리회 의회의 종류를 모두 쓰라.',a:'당회, 구역회, 지방회, 연회, 총회'},
+{id:'d17',s:'d',t:'cloze',q:'당회의 구성 요건을 쓰라.',a:'① 예배 처소가 있어야 한다. 기도처는 이에 해당하지 않는다.\n② 등록된 입교인 12인 이상의 교적을 보유하고 있어야 한다.'},
+{id:'d18',s:'d',t:'fill',q:'지방회 구성에 관한 내용이다. 빈칸을 채우라.',tx:'지방회는 [[23개소|23]] 이상의 구역과 [[10명|10]] 이상의 연회 정회원이 있어야 구성된다. 국외지방회는 선교지방회로 [[10개소|10]] 이상의 구역과 [[8명|8]] 이상의 연회 정회원으로 구성된다.'},
+{id:'d19',s:'d',t:'cloze',q:'기독교대한감리회에 조직돼 있는 연회를 모두 쓰라.',a:'서울연회, 서울남연회, 중부연회, 경기연회, 중앙연회, 동부연회, 충북연회, 남부연회, 충청연회, 삼남연회, 호남특별연회, 미주자치연회, 서부선교연회'},
+{id:'d20',s:'d',t:'fill',q:'총회에 대한 내용이다. 빈칸을 채우라.',tx:'총회는 감리회의 [[입법과 행정]]에 관한 사항을 관장하는 [[최고 의회]]로서 감리회의 주요 정책과 주요 행정사항을 심의 의결하며 선출된 감독과 감독회장의 취임식을 거행한다. 다만, 입법 업무는 총회 안에 [[입법의회]]를 따로 설치하여 전담하게 한다.'},
+
+{id:'m1',s:'m',t:'cloze',q:'한국인 최초의 세례는 언제 누구에게 이루어졌는가?',a:'1879년 김진기, 백홍준, 이응찬, 이성하로 알려진 네 명이 세례를 받았다.'},
+{id:'m2',s:'m',t:'cloze',q:'첫 한글 성경의 이름은 무엇이며, 언제 발행되었는가?',a:'예수셩교 누가복음젼셔, 1882년'},
+{id:'m3',s:'m',t:'cloze',q:'가우처 목사는 한국 감리교회 선교와 어떤 관계가 있는가?',a:'해외 선교를 지원하던 미감리회의 가우처 목사는 1883년 보빙사절단을 이끌고 미국을 방문 중이던 민영익을 기차 안에서 만났다. 민영익과 교제를 나누던 가우처 목사는 한국 선교를 결심하고, 미감리회 국외선교부에 한국 선교를 촉구하며 선교비 2천 달러를 보냈다. 이어 일본에서 활동하던 매클레이 선교사에게 한국을 방문해 선교의 가능성을 알아보도록 부탁했다. 이처럼 가우처 목사는 ‘에디오피아 내시 앞에 나타난 빌립’처럼 은둔의 나라의 복음화에 크게 기여했다.'},
+{id:'m4',s:'m',t:'cloze',q:'한국 감리교회를 개척한 삼총사는 누구인가?',a:'의료 선교사 스크랜턴, 교육 선교사 아펜젤러, 스크랜턴 의사의 어머니 스크랜턴 대부인'},
+{id:'m5',s:'m',t:'cloze',q:'한국에 정착한 초기 선교사들이 한 활동은 무엇인가?',a:'선교사들은 그들에게 허용된 병원 사업과 학교 사업을 진행했다. 스크랜턴은 정동에 ‘시병원’을 설립하고 본격적인 의료 활동을 시작했다. 아펜젤러는 근대식 중등교육기관인 ‘배재학당’을 설립했고, 스크랜턴 대부인은 ‘이화학당’을 세워 여성들을 대상으로 한 교육 활동을 시작했다.'},
+{id:'m6',s:'m',t:'cloze',q:'한국 감리교회의 첫 세례인은 누구이며 언제 받았는가?',a:'배재학당 학생이었던 박중상이 1887년 7월 24일 아펜젤러에게 세례를 받았다.'},
+{id:'m7',s:'m',t:'cloze',q:'한국 감리교회의 첫 신앙 공동체는 어떻게 설립되었는가?',a:'세례받은 한국인들이 성경공부와 예배를 할 수 있는 공간이 필요하자 집 한 채를 구입해 ‘벧엘예배당’이라 명명하였다. 1887년 10월 9일 이곳에서 첫 예배를 드림으로 한국 감리교회의 첫 신앙 공동체가 형성되었고, 이는 정동제일교회로 발전했다.'},
+{id:'m8',s:'m',t:'fill',q:'한국에서 최초로 목사 안수를 받은 두 사람은 누구인가?',tx:'[[김창식]], [[김기범]]'},
+{id:'m9',s:'m',t:'cloze',q:'남감리회가 한국에 선교하도록 주선한 한국인은 누구인가?',a:'윤치호이다. 그는 미국에 유학하는 동안 각종 선교 집회에 참석하여 한국 선교를 호소했고, 귀국 후에는 한국의 선교 상황을 알리며 남감리회에 선교사 파송을 요청했다.'},
+{id:'m10',s:'m',t:'cloze',q:'한국 교회의 부흥운동에 불을 붙인 이는 누구인가?',a:'한국 교회의 부흥운동에 불을 붙인 주역은 남감리회의 하디 선교사다. 하디는 1903년 8월 원산에서 열린 선교사들의 기도 모임을 준비하면서 성령을 체험했다. 하디가 자신의 무능을 고백하자 다른 선교사들과 한국인 교인들도 깊은 감동을 받아 자신들의 죄를 고백했고, 이는 ‘원산부흥운동’의 시작이 되었다. 이후 이 부흥운동은 개성, 서울, 평양 등 각지로 퍼져 나가 1907년 평양대부흥운동, 1909년 백만명구령운동으로 연결돼 한국교회가 급성장하는 결과를 이루어 냈다.'},
+{id:'m11',s:'m',t:'fill',q:'기독교조선감리회는 언제 창립했는가?',tx:'[[1930]]년 [[12]]월 [[2]]일'},
+{id:'m12',s:'m',t:'cloze',q:'기독교조선감리회 설립의 3대 원칙은 무엇인가?',a:'① 진정한 기독교회, ② 진정한 감리교회, ③ 한국적 교회'},
+{id:'m13',s:'m',t:'fill',q:'빈칸에 들어갈 알맞은 말을 쓰라.',tx:'[[절제운동]]은 일제가 이식한 퇴폐적 향락문화가 가져올 개인적·사회적·민족적 파멸을 우려하여 [[금주]], [[단연]], [[아편 금지]], [[공창 폐지]] 등을 주장한 정신운동이다. [[손메레]], [[이효덕]] 등이 앞장서 활동했으며 신앙운동이라는 측면을 넘어 ‘죽어가는 조선을 살리기’ 위해 일제에 대항한 적극적인 민족운동이었다.'},
+{id:'m14',s:'m',t:'cloze',q:'해방 직후 북한 지역의 감리교회 형편은 어떠했는가?',a:'8·15 해방 후 국토가 남북으로 나뉘면서 북한 지역의 감리교회는 공산주의 세력의 박해로 극심한 수난을 받았다. 이후 계속된 탄압과 한국전쟁으로 인해 북한의 교회들은 지하로 숨었고, 교인들은 신앙의 자유를 찾아 월남하여 실질적인 교회 역사의 맥이 끊어졌다.'},
+{id:'m15',s:'m',t:'fill',q:'1968년 온양에서 개최된 선교정책협의회는 어떤 의미를 갖는가? 빈칸을 채우라.',tx:'온양선교정책협의회를 계기로 한국 감리교회는 [[조직과 행정]], [[경제적인|경제적]] 면에서 독립하여 미국 교회와 선교의 동반자가 되었다.'},
+{id:'m16',s:'m',t:'cloze',q:'한국 감리교회의 감독제는 어떻게 변하였는가?',a:'한국 감리교회는 중앙집권적인 감독제도를 채택하고 있다. 1930년 초대 총리사(감독)를 선임한 이후 한 명이 다스리는 전임감독제를 시행해 왔다. 그러나 이 감독제로 인해 교권 다툼과 교회 분열이 이어지자 이를 극복하기 위해 1976년부터 2년 임기의 복수감독제를 채택하여 각 연회별로 감독을 선임했다. 2004년부터는 4년 임기의 전임 감독회장제를 실시하여 오늘에 이르고 있다.'},
+
+{id:'k1',s:'k',t:'mc',q:'“예수께서 온 갈릴리에 두루 다니사 그들의 회당에서 가르치시며 천국 복음을 전파하시며 백성 중의 모든 병과 모든 약한 것을 고치시니” 마태복음 4장 23절에 나타난 예수님의 세 가지 사역은?',o:['전도 여행, 나눔, 치유','가르침, 복음 전파, 치유','가르침, 천국 복음, 봉사','나눔, 복음 전파, 치유'],a:1},
+{id:'k2',s:'k',t:'mc',q:'개신교회의 말씀 중심의 예배는 예수님 당시 유대교 회당 예배에 뿌리를 두고 있다. 회당 예배의 중심은 무엇인가?',o:['만찬과 기도','기도와 치유','성경 낭독과 해설','성경 낭독과 치유'],a:2},
+{id:'k3',s:'k',t:'mc',q:'‘설교하다’에 해당하는 헬라어 동사는 ‘케루소’이다. 이 동사가 가지고 있는 뜻이 아닌 것은?',o:['선포하다','전달하다','설교하다','가르치다'],a:3},
+{id:'k4',s:'k',t:'mc',q:'“이르시되 우리가 다른 가까운 마을들로 가자 거기서도 (    )하리니 내가 이를 위하여 왔노라 하시고 이에 온 갈릴리에 다니시며 그들의 여러 회당에서 (    )하시고 또 귀신들을 내쫓으시더라.” (막 1:38-39) 빈칸에 들어갈 단어는?',o:['사랑, 전도','사랑, 친교','전도, 전도','전도, 축사'],a:2},
+{id:'k5',s:'k',t:'mc',q:'“예수 그리스도는 (    ) 오늘이나 (    ) 동일하시니라.” (히 13:8) 빈칸에 들어갈 단어는?',o:['어제나, 영원토록','어제나, 언제나','언제나, 영원토록','언제나, 내일이나'],a:0},
+{id:'k6',s:'k',t:'mc',q:'“너희가 내 (    )에 거하면 참으로 내 제자가 되고 진리를 알지니 진리가 너희를 (    )하리라.” (요 8:31-32) 빈칸에 들어갈 단어는?',o:['말, 자유롭게','진리, 온전하게','안, 거룩하게','사랑, 풍요롭게'],a:0},
+{id:'k7',s:'k',t:'mc',q:'설교자는 예수 그리스도를 통해 성취된 하나님의 사랑과 공의를 증거해야 한다. 설교자가 집중해 선포해야 하는 예수님의 사건은?',o:['탄생과 기적','기적과 사랑','십자가와 부활','십자가와 심판'],a:2},
+{id:'k8',s:'k',t:'mc',q:'“교회는 (    )가 지금도 세상을 다스리는 (    )이심을 선포하기 위해서 주일 예배를 드린다.” 빈칸에 들어갈 단어는?',o:['창조주, 통치자','예수 그리스도, 주님','구세주, 주인','전지전능하신 주, 통치자'],a:1},
+{id:'k9',s:'k',t:'cloze',q:'교회가 안식일이 아닌 안식일 다음 날을 ‘주님의 날(the Lord’s Day)’로 삼고 예배 모임을 갖는 이유는 무엇인가?',a:'유대인의 안식일 회당 예배에 참여했던 초기 성도들은 점차적으로 예수 그리스도께서 죽음에서 다시 사신 날을 ‘주님의 날’로 삼고 주일 예배를 드렸다.'},
+{id:'k10',s:'k',t:'mc',q:'설교 사역의 궁극적인 목적은 무엇인가?',o:['윤리적 기준 제시','하나님의 심판을 선포','예수 그리스도의 복음을 선포','성령의 은사를 나타냄'],a:2},
+{id:'k11',s:'k',t:'mc',q:'“중세 천주교 미사는 회중이 이해하지 못하는 (    )로 집례되었으며, 성찬의 떡과 포도주는 (    )들만의 것이 되었다.” 빈칸에 들어갈 단어는?',o:['라틴어, 사제','독일어, 사제','영어, 평신도','라틴어, 평신도'],a:0},
+{id:'k12',s:'k',t:'mc',q:'“(    )이 억압당하는 상황 속에서, 종교 개혁자들은 (    ) 사역을 통해서 복음의 진리가 명확히 드러나게 하였다.” 빈칸에 들어갈 단어는?',o:['회중, 성찬','복음, 설교','회중, 기도','말씀, 기도'],a:1},
+{id:'k13',s:'k',t:'mc',q:'설교자가 주일 예배에서 선포해야 하는 복음의 중심 주제는 무엇인가?',o:['종말과 예수님의 재림','창조 질서와 심판','살아계신 예수 그리스도','복음에 대한 성도의 응답'],a:2},
+{id:'k14',s:'k',t:'mc',q:'“진리가 언어를 통해서 선포된다는 점에서 설교는 (    ) 사건이고, 진리가 선포되는 곳에 구원과 치유의 능력이 나타난다는 점에서 (    )의 사역이다.” 빈칸에 들어갈 단어는?',o:['인간적, 치유','선교적, 은사','실천적, 이적','언어적, 능력'],a:3},
+{id:'k15',s:'k',t:'mc',q:'“예수 그리스도의 진리가 전파되는 곳에 자유와 해방이 나타나는 이유는 (    )은 하나님의 구원을 이루는 (    )이기 때문이다.” 빈칸에 들어갈 단어는?',o:['복음, 사랑','복음, 능력','믿음, 능력','사랑, 지혜'],a:1},
+{id:'k16',s:'k',t:'mc',q:'“예수님은 제자들에게 권세를 주시고 능력 있게 복음을 증거하게 하셨다. 제자들은 사람들에게 (    )를 선포하며, 사람들을 죄와 질병에서 (    )을 경험하게 하였다.” 빈칸에 들어갈 단어는?',o:['자유, 능력','진리, 희망','희망, 소망','진리, 해방'],a:3},
+{id:'k17',s:'k',t:'fill',q:'누가복음 5장 15절은 예수님의 설교 사역의 영향력을 증거한다. 빈칸을 순서대로 채우라.',tx:'예수의 소문이 더욱 퍼지매 수많은 무리가 [[말씀]]도 듣고 자기 [[병]]도 고침을 받고자 하여 모여 오되'},
+{id:'k18',s:'k',t:'fill',q:'누가복음 24장 19절은 예수님의 설교와 표적을 증거한다. 빈칸을 순서대로 채우라.',tx:'나사렛 예수의 일이니 그는 하나님과 모든 백성 앞에서 [[말]]과 [[일]]에 능하신 선지자이거늘'},
+{id:'k19',s:'k',t:'fill',q:'설교자가 선포할 복음의 핵심적인 내용이다. 빈칸을 채우라.',tx:'설교자가 전할 복음의 내용은 [[예수 그리스도]]로, 예수 그리스도의 십자가와 부활 사건을 통해 증거된 하나님의 사랑과 공의를 증거해야 한다. 그리고 [[부활]]하신 예수님이 지금도 [[살아]] 계시며, 다시 오셔서 모든 것을 [[심판]]하실 것을 선포해야 한다.'},
+{id:'k20',s:'k',t:'cloze',q:'설교를 통해 자유와 해방의 표적이 나타날 때 사람들은 복음이 진리임을 확인하게 된다. 그러나 표적 자체는 진리가 아니다. 설교와 표적의 관계를 설명하라.',a:'예수 그리스도의 복음이 충실하게 증거될 때 믿음으로 설교를 듣는 사람들에게 자유와 해방과 치유의 역사가 나타난다. 이에 설교자와 설교를 듣는 청중은 진리 되신 예수 그리스도가 선포될 때에 표적이 나타날 것을 기대한다. 그러나 조심해야 할 것은 표적이 복음의 진리는 아니라는 사실이다. 표적은 진리를 확인해 주는 하나님의 선물로, 표적이 없어도 예수 그리스도는 진리이시다.'},
+
+{id:'i1',s:'i',t:'multi',q:'임원의 바람직한 사회생활로 적합한 것을 모두 고르라.',o:['진실한 생활','경직된 사고','책임 있는 모습','신앙적인 모범'],a:[0,2,3]},
+{id:'i2',s:'i',t:'multi',q:'집사의 자격 요건 가운데 맞지 않는 것을 모두 고르라.',o:['신앙이 돈독하고 감리회의 교리와 장정을 공부한 사람','감리회에서 입교인이 된 후 3년 이상 경과되고 60세 미만인 사람','감리회에서 제정한 집사 과정고시에 합격한 사람','다른 이에게 신앙적으로 권면할 능력이 있는 사람'],a:[1,3]},
+{id:'i3',s:'i',t:'multi',q:'권사의 직무 가운데 맞는 것을 모두 고르라.',o:['신자들을 심방하고 낙심한 이들을 권면하며 불신자에게 전도한다.','담임자의 지도를 따르지 않고 자신의 생각대로 기도회를 인도한다.','속회를 분담하여 성경을 가르치며 신앙생활을 지도한다.','자기가 수행한 직무를 정해진 서식에 따라 당회, 구역회에 보고한다.'],a:[0,2,3]},
+{id:'i4',s:'i',t:'multi',q:'권사의 자격 요건 가운데 맞는 것을 모두 고르라.',o:['감리회에서 집사로 5년 이상 그 직을 연임한 40세 이상 되고 70세 미만인 사람','기도회를 인도하고 다른 이에게 신앙적으로 권면할 능력이 있는 사람','신앙이 돈독하고 감리회의 종교강령을 공부한 사람','권사는 가급적 인가귀도 된 사람으로 한다.'],a:[1,3]},
+{id:'i5',s:'i',t:'fill',q:'야고보서 5장 14절 말씀의 빈칸에 들어갈 말을 순서대로 쓰라.',tx:'너희 중에 병든 자가 있느냐 그는 교회의 장로들을 청할 것이요 그들은 [[주의 이름]]으로 기름을 바르며 그를 위하여 [[기도]]할지니라.'},
+{id:'i6',s:'i',t:'fill',q:'장로의 파송에 관한 사항이다. 빈칸을 채우라.',tx:'신천장로와 복권되는 장로는 [[지방회]]에서 품행 통과를 받은 후 감리사가 그 지방회 내의 교회에 파송한다. 장로가 다른 교회로 이명하는 경우에도 소속 지방회 [[감리사]]의 파송을 받는다. 다른 지방회에서 이명하여 오는 장로는 지방회 [[인사위원회]]의 동의를 받아 감리사가 파송한다.'},
+{id:'i7',s:'i',t:'mc',q:'장로의 자격 요건 가운데 맞는 내용을 고르라.',o:['감리회에서 권사로 5년 이상 연임하면서 신앙이 돈독하고 교인의 의무를 성실히 감당하며, 가족이 신앙생활을 하며, 전도할 능력과 열심이 있는 자로 45세 이상이 되고 65세 미만인 이','기획위원회의 천거를 받아 당회에서 출석회원 3분의 1 이상의 찬성으로 신천장로로 결의된 이','개체교회에서 신천장로로 추천받아 신천장로 고시과정에 합격하고 지방회 자격심사위원회의 심사를 거쳐 지방회에서 재적회원 과반수의 출석과 출석회원 3분의 2 이상의 찬성으로 품행 통과를 받고 장로증서를 받은 이'],a:2},
+{id:'i8',s:'i',t:'fill',q:'장로의 파송 중 유보에 관한 사항이다. 빈칸을 채우라.',tx:'파송받은 교회에서 교회 출석, 직무 수행, 헌금 등의 의무 부담, 장정의 준수 및 신앙생활에 현저한 문제가 있는 경우 담임자가 정기 당회에서 재석 [[3분의 2 이상|3분의 2]]의 의결을 거쳐 장로의 파송을 유보하도록 감리사에게 요청하고 자격심사위원회에서 부적격으로 심사를 받은 경우. 부득이한 사정으로 파송받은 교회에서 다른 교회로 이명하려고 하는 장로가 담임자 및 본인 또는 [[지방회 인사위원 3명|인사위원 3명]] 이상의 동의로 감리사에게 요청한 경우. 장로가 건강상 이유 또는 직장의 인사 이동 등 개인 사정으로 인하여 장로 파송의 유보를 [[담임자의 승낙]]을 얻어 감리사에게 청원한 경우.',ex:'①은 원본에 “3분의 2 이상(개정됨)”으로 적혀 있다.'},
+{id:'i9',s:'i',t:'fill',q:'장로의 인사 관리에 대한 내용이다. 빈칸을 채우라.',tx:'연급 중에 있는 장로는 직무수행과 품행에 대하여 지방회 [[자격심사위원회]]의 심사를 거쳐 지방회에서 재적회원 과반수의 출석과 재석회원 3분의 2 이상의 찬성으로 통과시킨다. 다만, 연급 중에 있는 장로는 이명할 수 없다. 감리회가 인정하는 다른 교파에서 이명증서를 소지하고 이명해 온 장로는 감리회의 입교인이 된 후 6개월 이상 감리회의 [[교리와 장정]]을 공부하고 지방회에서 시행하는 이명장로 고시과정에 합격하고 장로증서를 받은 후 장정에 준하여 파송한다.'},
+{id:'i10',s:'i',t:'fill',q:'빈칸에 들어갈 알맞은 말을 순서대로 쓰라.',tx:'장로가 특별한 이유 없이 [[2년]] 이상 지방회에 출석하지 아니하였을 경우에는 장로의 파송을 유보하되 [[3년]] 이상 출석하지 아니할 때에는 장로의 자격을 상실한다. 이 경우 특별한 사유가 있을 때는 그 사유를 담임자를 경유하여 서면으로 [[감리사]]에게 제출해야 한다.'},
+{id:'i11',s:'i',t:'multi',q:'예배부의 직무 가운데 맞는 내용을 모두 고르라.',o:['담임자의 지도에 따라 모든 예배와 성례가 은혜롭고 원만하게 진행되도록 계획을 수립하고 돕는다.','담임자의 지도에 따라 예배 안내 및 헌금과 강단위원을 조직하여 훈련하고 세운다.','모든 속회 보고를 취합하여 보관한다.','교회 예배당, 부속 건물, 교회 비품을 수리하고 보존한다.'],a:[0,1]},
+{id:'i12',s:'i',t:'fill',q:'재무부의 조직에 대한 내용이다. 빈칸에 들어갈 말을 순서대로 쓰라.',tx:'해마다 [[3명|3]] 이상의 인원을 장로, 권사, 집사 중에서 택하여 재무부를 조직한다. 재무부는 [[부장]] 1명, [[서기]] 1명, [[회계]] 1~2명을 선출한다.'},
+{id:'i13',s:'i',t:'cloze',q:'감리회 청년회는 어떻게 시작되었는가?',a:'1897년 엡윗청년회에서 시작된 감리회 청년회는 선교 초기부터 국가와 민족을 위해 뜨겁게 활동해 왔다. 그런 전통에 따라 감리회 청년회는 하나님의 정의, 평화, 창조질서가 보존되는 하나님 나라 일꾼 됨을 목적으로 한다.'},
+{id:'i14',s:'i',t:'cloze',q:'교회의 임원들이 회의에 임하는 바른 자세에 대하여 쓰라.',a:'그리스도의 마음을 품고 다툼이나 허영이 아닌 겸손과 남을 낫게 여기는 마음을 가진다. 마음을 같이하며 같은 사랑을 가지고 뜻을 합하여 한마음을 품는다. 교회의 모든 주도권을 쥐고 계신 주님께 전적으로 순종하여 하나님의 역사가 드러나게 한다. 더불어 공동체를 위한 봉사와 헌신의 자세를 가진다. 서로를 배려하며 협력함으로 교회의 거룩한 본질을 세우기에 앞장선다.'},
+{id:'i15',s:'i',t:'fill',q:'기획위원회의 구성에 대한 내용이다. 빈칸을 채우라.',tx:'담임자와 [[연회]]에서 파송한 연회 회원과 장로들로 구성한다. 다만 위원 수가 7인 미만일 경우에는 임원 중 권사, 집사의 순으로 7인에 달할 때까지 [[당회]]에서 위원을 충원한다.'},
+{id:'i16',s:'i',t:'mc',q:'임원회의 직무에 대한 내용으로 맞지 않은 것은?',o:['당회에서 위임된 사항 처리','분기별 교회의 행정과 재정에 대한 보고 접수','구역회가 닫힌 후 발생한 중요사항 심의','그 밖에 개체교회에서 긴급히 처리해야 할 중요사항 심의'],a:2}
 ];
 
 const byId=Object.fromEntries(D.map(d=>[d.id,d]));
@@ -227,7 +350,8 @@ let stats={};
 try{stats=JSON.parse(localStorage.getItem('jangro2-stats')||'{}')||{}}catch(e){}
 const saveStats=()=>{try{localStorage.setItem('jangro2-stats',JSON.stringify(stats))}catch(e){}};
 
-let S={view:'home',grade:2,subj:'all',mode:'seq',wrongOnly:false,order:[],i:0,res:{},listSubj:'all'};
+let savedG=2;try{const v=localStorage.getItem('jangro-grade');if(v!==null)savedG=+v}catch(e){}
+let S={view:'home',grade:savedG,subj:'all',mode:'seq',wrongOnly:false,order:[],i:0,res:{},listSubj:'all'};
 let Q=null;
 let wipeArmed=false;
 
@@ -238,7 +362,7 @@ function toks(text){
     const m=p.match(/^([“"'(『]*)(.*?)([.,”"')』:?!]*)$/);
     const core=m[2];let stem=core,suf='';
     if(!KEEP.has(core))for(const x of PART){if(x==='로'&&core.endsWith('으로'))continue;if(core.endsWith(x)&&core.length-x.length>=2){stem=core.slice(0,-x.length);suf=x;break}}
-    const cand=core.length>=2&&!STOP.has(core)&&!STOP.has(stem)&&/[가-힣A-Za-z0-9]/.test(stem);
+    const cand=core.length>=2&&!/^\d+(계명|차)$/.test(stem)&&!STOP.has(core)&&!STOP.has(stem)&&/[가-힣A-Za-z0-9]/.test(stem);
     return{pre:m[1],stem,suf,post:m[3],cand,g:-1};
   });
 }
@@ -264,7 +388,7 @@ function homeHTML(){
     return `<button class="sub" data-act="subj" data-k="${k}" aria-pressed="${S.subj===k}"><b>${n}</b><span>${L.length}문항 · 맞힌 문제 ${m}</span><div class="bar"><i style="width:${L.length?m/L.length*100:0}%"></i></div></button>`;
   }).join('');
   const resume=S.order.length&&S.i<S.order.length&&Object.keys(S.res).length?`<button class="btn big" data-act="resume">이어서 풀기 · ${S.i+1} / ${S.order.length}</button>`:'';
-  return `<div class="top"><div class="wrap"><div class="gseg" role="group" aria-label="학년">${[1,2].map(g=>`<button data-act="grade" data-k="${g}" aria-pressed="${S.grade===g}">${g}년급</button>`).join('')}</div><small>장로과정고시</small><h1>${S.grade}년급 예상문제</h1><div class="subs">${tiles}</div></div></div>
+  return `<div class="top"><div class="wrap"><div class="gseg" role="group" aria-label="학년">${[0,1,2].map(g=>`<button data-act="grade" data-k="${g}" aria-pressed="${S.grade===g}">${GL(g)}</button>`).join('')}</div><small>장로과정고시</small><h1>${GL(S.grade)} 예상문제</h1><div class="subs">${tiles}</div></div></div>
   <div class="wrap">
     <div class="opts-row">
       <div class="seg" role="group" aria-label="출제 순서"><button data-act="mode" data-k="seq" aria-pressed="${S.mode==='seq'}">순서대로</button><button data-act="mode" data-k="rand" aria-pressed="${S.mode==='rand'}">섞어서</button></div>
@@ -294,12 +418,13 @@ function fillHTML(d){
   return d.tx.split(/\[\[(.+?)\]\]/).map((p,i)=>i%2?blank(p,''):esc(p)).join('');
 }
 function clozeHTML(){
-  return Q.tk.map(t=>t.sp!==undefined?' ':esc(t.pre)+(t.g===Q.round?blank(t.stem,t.suf)+esc(t.suf):esc(t.stem+t.suf))+esc(t.post)).join('');
+  return Q.tk.map(t=>t.sp!==undefined?(t.sp.includes('\n')?'<br>':' '):esc(t.pre)+(t.g===Q.round?blank(t.stem,t.suf)+esc(t.suf):esc(t.stem+t.suf))+esc(t.post)).join('');
 }
 function quizHTML(){
   const d=Q.d,n=S.order.length;
   let body='';
   if(d.t==='mc')body=`<ol class="opts">${d.o.map((o,i)=>`<li><button class="opt" data-act="pick" data-k="${i}">${CIRC[i]} ${esc(o)}</button></li>`).join('')}</ol>`;
+  if(d.t==='multi')body=`<ol class="opts">${d.o.map((o,i)=>`<li><button class="opt" data-act="tog" data-k="${i}" aria-pressed="false">${CIRC[i]} ${esc(o)}</button></li>`).join('')}</ol>`;
   if(d.t==='short')body=`<input id="ans" class="bl wide" placeholder="답을 입력하세요" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="답">`;
   if(d.t==='fill')body=`<p class="pass">${fillHTML(d)}</p>`;
   if(d.t==='cloze')body=`<div class="rounds">${Array.from({length:Q.rounds},(_,r)=>`<i class="${r<Q.round?'past':r===Q.round?'on':''}"></i>`).join('')}<span>${Q.round+1}회차 / ${Q.rounds}회차</span></div><p class="pass">${clozeHTML()}</p>`;
@@ -315,6 +440,7 @@ function ctlHTML(){
   }
   if(Q.roundDone)return `<button class="btn pri" data-act="round" id="nextBtn">${Q.round+2}회차 · 빈칸 위치 바꾸기 →</button>`;
   if(d.t==='mc')return '';
+  if(d.t==='multi')return `<button class="btn" data-act="reveal">정답 보기</button><button class="btn pri" data-act="check">확인</button>`;
   return `<button class="btn" data-act="hint">힌트</button><button class="btn" data-act="reveal">정답 보기</button><button class="btn pri" data-act="check">확인</button>`;
 }
 function setCtl(){$('#ctl').innerHTML=ctlHTML();const b=$('#nextBtn');if(b)b.focus({preventScroll:true})}
@@ -326,11 +452,13 @@ function finish(ok){
   setCtl();
 }
 function answerText(d){
+  if(d.t==='multi')return d.a.map(i=>CIRC[i]).join(', ');
   if(d.t==='mc')return CIRC[d.a]+' '+d.o[d.a];
   if(d.t==='fill')return d.tx.replace(/\[\[(.+?)\]\]/g,(_,a)=>a.split('|')[0]);
   return d.a;
 }
 function answerHTML(d){
+  if(d.t==='multi')return esc(d.a.map(i=>CIRC[i]).join(', '));
   if(d.t==='mc')return esc(CIRC[d.a]+' '+d.o[d.a]);
   if(d.t==='fill')return d.tx.split(/\[\[(.+?)\]\]/).map((p,i)=>i%2?`<mark>${esc(p.split('|')[0])}</mark>`:esc(p)).join('');
   return esc(d.a);
@@ -352,8 +480,17 @@ function afterBlanks(){
   setFb(ok?'ok':'ng',ok?(Q.rounds>1?'세 번 모두 채웠어요. 잘했습니다':'정답입니다'):'정답을 확인했어요. 다음에 다시 도전해 보세요.');
   finish(ok);
 }
+function multiDone(ok){
+  const d=Q.d;$$('.opt').forEach((b,k)=>{const on=b.getAttribute('aria-pressed')==='true';if(d.a.includes(k))b.classList.add('ok');else if(on)b.classList.add('ng');b.setAttribute('aria-disabled','true')});
+  setFb(ok?'ok':'ng',(ok?'정답입니다':'정답은 '+esc(d.a.map(i=>CIRC[i]).join(', ')))+(d.ex?`<span class="ex">${esc(d.ex)}</span>`:''));finish(ok);
+}
 function check(){
   if(Q.done||Q.roundDone)return;
+  if(Q.d.t==='multi'){
+    const on=$$('.opt').map((b,k)=>b.getAttribute('aria-pressed')==='true'?k:-1).filter(k=>k>=0);
+    if(!on.length){setFb('ng','하나 이상 고르세요');return}
+    multiDone(on.length===Q.d.a.length&&on.every(k=>Q.d.a.includes(k))&&!Q.used);return;
+  }
   if(Q.d.t==='short'){
     const inp=$('#ans');
     if(okShort(Q.d,inp.value)){inp.classList.remove('ng');inp.classList.add('ok');inp.disabled=true;setFb('ok',`정답입니다<span class="ans">${esc(Q.d.a)}</span>`);finish(!Q.used)}
@@ -383,6 +520,7 @@ function hint(){
 function reveal(){
   if(Q.done||Q.roundDone)return;
   Q.used=true;
+  if(Q.d.t==='multi'){multiDone(false);return}
   if(Q.d.t==='short'){const inp=$('#ans');inp.disabled=true;setFb('ng',`정답<span class="ans">${esc(Q.d.a)}</span>`);finish(false);return}
   blanks().forEach(inp=>{if(okVal(inp)){inp.classList.add('ok')}else{inp.value=inp.dataset.ans.split('|')[0];inp.classList.remove('ng');inp.classList.add('rv')}inp.disabled=true});
   afterBlanks();
@@ -391,13 +529,13 @@ function reveal(){
 /* ---------- 결과 · 목록 ---------- */
 function resultHTML(){
   const ids=S.order,ok=ids.filter(id=>S.res[id]).length,wrong=ids.filter(id=>S.res[id]===false);
-  return `<div class="top"><div class="wrap"><small>${S.grade}년급 · ${S.subj==='all'?'전체':SUB[S.subj]} · 결과</small><div class="score">${ok} / ${ids.length}</div><p style="margin:0">${wrong.length?`틀린 문제 ${wrong.length}개를 다시 풀어 보세요.`:'모두 맞혔습니다. 수고하셨어요!'}</p></div></div>
+  return `<div class="top"><div class="wrap"><small>${GL(S.grade)} · ${S.subj==='all'?'전체':SUB[S.subj]} · 결과</small><div class="score">${ok} / ${ids.length}</div><p style="margin:0">${wrong.length?`틀린 문제 ${wrong.length}개를 다시 풀어 보세요.`:'모두 맞혔습니다. 수고하셨어요!'}</p></div></div>
   <div class="wrap"><div class="row">${wrong.length?`<button class="btn pri" data-act="retry">틀린 문제 다시 풀기</button>`:''}<button class="btn" data-act="home">처음으로</button></div>
   <ul class="list">${ids.map(id=>{const d=byId[id],r=S.res[id];return `<li><span class="tag ${r?'ok':'ng'}">${r?'맞음':r===false?'틀림':'안 품'}</span><span class="note">${SUB[d.s]}</span><div class="qq">${esc(d.q)}</div><div class="aa">${answerHTML(d)}</div></li>`}).join('')}</ul></div>`;
 }
 function listHTML(){
   const k=S.listSubj,L=poolFor(k);
-  return `<div class="qbar"><div class="wrap"><button data-act="home">← 처음</button><span class="t">${S.grade}년급 문제·정답</span></div></div>
+  return `<div class="qbar"><div class="wrap"><button data-act="home">← 처음</button><span class="t">${GL(S.grade)} 문제·정답</span></div></div>
   <div class="wrap"><div class="opts-row"><div class="seg" role="group" aria-label="과목">${[['all','전체'],...Object.entries(GR[S.grade])].map(([kk,n])=>`<button data-act="lsubj" data-k="${kk}" aria-pressed="${k===kk}">${short(n)}</button>`).join('')}</div></div>
   <ul class="list" id="qlist">${L.map((d,i)=>`<li><span class="note">${SUB[d.s]} · ${KIND[d.t]}</span><div class="qq">${i+1}. ${esc(d.q)}</div>${d.t==='mc'?`<div class="note">${d.o.map((o,j)=>esc(CIRC[j]+' '+o)).join('<br>')}</div>`:''}<div class="aa">답) ${answerHTML(d)}</div>${d.ex?`<div class="ex">${esc(d.ex)}</div>`:''}</li>`).join('')}</ul></div>`;
 }
@@ -408,7 +546,7 @@ function begin(ids){
   S.order=S.mode==='rand'?shuffle(ids):ids;S.i=0;S.res={};S.view='quiz';startQ();scrollTo(0,0);
 }
 function render(){
-  document.documentElement.dataset.grade=S.grade;const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=S.grade===1?'#183f7c':'#7a1530';
+  document.documentElement.dataset.grade=S.grade;const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=TC[S.grade]||TC[2];
   if(S.view==='quiz'&&Q)app.innerHTML=quizHTML();
   else if(S.view==='result')app.innerHTML=resultHTML();
   else if(S.view==='list')app.innerHTML=listHTML();
@@ -420,7 +558,7 @@ app.addEventListener('click',e=>{
   const a=b.dataset.act,k=b.dataset.k;
   if(a!=='wipe')wipeArmed=false;
   if(a==='subj'){S.subj=k;render()}
-  else if(a==='grade'){S.grade=+k;S.subj='all';S.listSubj='all';render()}
+  else if(a==='grade'){S.grade=+k;try{localStorage.setItem('jangro-grade',k)}catch(e){};S.subj='all';S.listSubj='all';render()}
   else if(a==='mode'){S.mode=k;render()}
   else if(a==='start'){begin(poolFor(S.subj).filter(d=>!S.wrongOnly||stats[d.id]?.last!==1).map(d=>d.id))}
   else if(a==='resume'){S.view='quiz';startQ()}
@@ -429,6 +567,7 @@ app.addEventListener('click',e=>{
   else if(a==='wipe'){if(wipeArmed){stats={};saveStats();S.order=[];S.res={};wipeArmed=false}else wipeArmed=true;render()}
   else if(a==='home'){S.view='home';render();scrollTo(0,0)}
   else if(a==='pick')pick(+k);
+  else if(a==='tog'){if(!Q.done)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')}
   else if(a==='check')check();
   else if(a==='hint')hint();
   else if(a==='reveal')reveal();
