@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#170c11);--ink:light-dark(#1f1418,#f4eaee);--mut:light-dark(#6e5c63,#b8a4ac);--wine:#7a1530;--wine2:light-dark(#7a1530,#d24a6b);--flame:light-dark(#d8381f,#ff7a5c);--card:light-dark(#fbf6f7,#22131a);--line:light-dark(#e8dbe0,#3b2630);--fill:light-dark(#f7ebef,#2e1922);--ok:light-dark(#11793f,#4fd08f);--ng:light-dark(#c3222c,#ff6d6d)}
+:root[data-grade="1"]{--bg:light-dark(#ffffff,#0b111d);--wine:#183f7c;--wine2:light-dark(#183f7c,#6f9de8);--flame:light-dark(#e0912a,#ffb45c);--card:light-dark(#f5f8fc,#111a2a);--line:light-dark(#d8e1ee,#25344d);--fill:light-dark(#e9f0f9,#18253c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%}
@@ -26,7 +27,7 @@ h1{font-size:clamp(32px,6.4vw,50px);line-height:1.05;font-weight:900;margin:.15e
 .sub span{font-size:14px;opacity:.85}
 .sub[aria-pressed=true]{background:#fff;color:var(--wine);border-color:#fff}
 .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.25);margin-top:8px;overflow:hidden}
-.sub[aria-pressed=true] .bar{background:#ecd6dc}
+.sub[aria-pressed=true] .bar{background:color-mix(in srgb,var(--wine) 18%,#fff)}
 .bar i{display:block;height:100%;background:var(--flame)}
 .opts-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 6px}
 .gseg{display:inline-flex;background:rgba(0,0,0,.22);border-radius:12px;padding:4px;gap:4px;margin-bottom:14px}.gseg button{border:0;background:none;color:#fff;font-weight:700;min-height:40px;padding:0 18px;border-radius:9px}.gseg button[aria-pressed=true]{background:#fff;color:var(--wine)}
@@ -407,6 +408,7 @@ function begin(ids){
   S.order=S.mode==='rand'?shuffle(ids):ids;S.i=0;S.res={};S.view='quiz';startQ();scrollTo(0,0);
 }
 function render(){
+  document.documentElement.dataset.grade=S.grade;const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=S.grade===1?'#183f7c':'#7a1530';
   if(S.view==='quiz'&&Q)app.innerHTML=quizHTML();
   else if(S.view==='result')app.innerHTML=resultHTML();
   else if(S.view==='list')app.innerHTML=listHTML();
